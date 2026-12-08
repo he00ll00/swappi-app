@@ -1,9 +1,10 @@
-from io import BytesIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from PIL import Image
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.core.management import call_command
 from django.test import TestCase, Client, RequestFactory, override_settings
 
 from accounts.models import User
@@ -347,3 +348,13 @@ class StudentRegistrationTests(TestCase):
                 response = self.client.post("/register/", {**self.fields, **updates})
                 self.assertTrue(response.context["form"].errors)
                 self.assertFalse(User.objects.exists())
+
+
+class SeedDemoTests(TestCase):
+    def test_seeding_adds_listings_with_photos_once(self):
+        with TemporaryDirectory() as folder, override_settings(MEDIA_ROOT=folder, DEBUG=True):
+            for _ in range(2):
+                call_command("seed_demo", password="Quiet!Campus8426", stdout=StringIO())
+            self.assertEqual(Listing.objects.count(), 8)
+            self.assertTrue(all(l.cover_photo.image.storage.exists(l.cover_photo.image.name) for l in Listing.objects.all()))
+            self.assertTrue(User.objects.get(email="sam.demo@wmsu.edu.ph").is_verified)
