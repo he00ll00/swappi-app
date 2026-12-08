@@ -1,0 +1,27 @@
+{% extends "moderation/base_staff.html" %}
+{% block title %}Meetup disputes{% endblock %}
+{% block staff %}
+<h1>Meetup disputes</h1>
+<div class="row-card">
+  <strong>Review queue</strong>
+  <table class="table">
+    <thead><tr><th>Name or listing</th><th>Reason</th><th>Status</th><th>Decision</th></tr></thead>
+    <tbody>
+    {% for d in queue %}
+      <tr>
+        <td><strong>{{ d.meetup.offer.listing.title }}</strong><br><small class="muted">Raised by {{ d.raised_by.display_name }} · {{ d.meetup.location }}{% if d.meetup.scheduled_at %}, {{ d.meetup.scheduled_at|date:"M d g:i A" }}{% endif %}</small>{% if d.details %}<br><small>{{ d.details }}</small>{% endif %}<br>{% if d.meetup.handover_photo %}<a class="link" href="/market/offers/{{ d.meetup.offer_id }}/handover/" target="_blank" rel="noopener">View handover photo</a>{% else %}<small class="muted">No handover photo</small>{% endif %} <small class="muted">· Wrong codes entered: {{ d.meetup.code_attempts }}</small></td>
+        <td>{{ d.get_reason_display }}</td>
+        <td>{{ d.get_status_display }}</td>
+        <td>
+          <form method="post" action="{% url 'moderation:dispute_decide' d.pk %}" class="inline-form">{% csrf_token %}
+            <input name="note" aria-label="Resolution note" placeholder="Resolution note" maxlength="255">
+            <button name="action" value="resolve" class="btn btn-primary btn-sm">Resolve</button>
+            <button name="action" value="dismiss" class="btn btn-ghost btn-sm">Dismiss</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="4" class="muted">No open disputes.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

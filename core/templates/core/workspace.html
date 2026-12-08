@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}{% load static %}
+{% block body_class %}app{% endblock %}
+{% block body %}
+{% block page_data %}{% endblock %}
+<aside class="sidebar" id="appSidebar">
+  <a class="brand" href="{% block brand_target %}{% endblock %}"><img src="{% static 'core/img/logo.svg' %}" alt=""><span>Swappi</span></a>
+{% block sidebar_links %}{% endblock %}
+  <div class="side-foot">
+    <div class="side-user">
+      {% include "core/avatar.html" with person=user dot=True %}
+      <div><strong>{{ user.display_name }}</strong><small>{% block role_label %}{% endblock %}</small></div>
+    </div>
+  </div>
+</aside>
+<div class="main">
+  <header class="topbar">
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-controls="appSidebar" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+{% block topbar_tools %}{% endblock %}
+    <div class="top-actions">
+      {% block notifications %}{% endblock %}
+      <div class="profile-menu">
+        <button class="icon-btn" id="profileBtn" aria-label="Profile" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu">{% include "core/avatar.html" with person=user %}</button>
+        <div class="profile-dropdown" id="profileMenu" hidden>
+{% block profile_links %}{% endblock %}
+          <form method="post" action="{% block logout_target %}{% endblock %}">{% csrf_token %}
+            <button class="profile-logout" type="submit">Log out</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="content">{% block content %}{% endblock %}</main>
+</div>
+<div class="scrim" id="scrim"></div>
+{% endblock %}

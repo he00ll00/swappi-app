@@ -1,0 +1,15 @@
+{% extends "core/app_base.html" %}
+{% block title %}{{ person.display_name }}'s shop{% endblock %}
+{% block content %}
+<header class="shop-head"><div class="profile-id">{% include "core/avatar.html" with size="xl" dot=True %}<div><h1 class="h-lg">{{ person.display_name }}'s shop</h1>
+<p>{% include "core/presence.html" %}</p>
+<p class="muted">{% if person.is_verified %}Verified WMSU student{% else %}WMSU student{% endif %}{% if person.college %} · {{ person.college }}{% endif %}</p>
+{% if person.bio %}<p>{{ person.bio }}</p>{% endif %}
+<p>{% if rating.count %}★ {{ rating.avg }} from {{ rating.count }} student{{ rating.count|pluralize }}{% else %}No ratings yet{% endif %}</p></div></div>{% if person == user %}<a class="btn btn-ghost" href="{% url 'settings' %}">Edit profile</a>{% endif %}</header>
+<div class="shop-columns"><section class="shop-section"><h2>Active listings</h2><div class="grid">
+{% for item in stock %}<a class="card-item" href="{% url 'product' item.id %}"><div class="thumb">{{ item.category }}{% if item.photo %}<img src="{{ item.photo }}" alt="">{% endif %}</div><h3>{{ item.title }}</h3><p class="price">{% if item.price != None %}₱{{ item.price|floatformat:"-2g" }}{% else %}Swap only{% endif %}</p></a>{% empty %}<p class="muted">No active listings yet.</p>{% endfor %}</div></section>
+<div><section class="shop-section"><h2>Trading history</h2>
+{% for deal in history %}<article class="offer-card"><div><strong>{{ deal.listing.title }}</strong><p class="muted small">{{ deal.updated_at|date:"M j, Y" }} · {% if deal.offer_type == "swap" %}Swapped{% elif deal.buyer == person %}Bought{% else %}Sold{% endif %}</p></div></article>{% empty %}<p class="muted">No completed exchanges yet.</p>{% endfor %}</section>
+<section class="shop-section"><h2>Ratings received</h2>
+{% for review in reviews %}<article class="offer-card"><div><strong>{{ review.stars }} / 5</strong> · <a class="link" href="{% url 'student_shop' review.rater_id %}">{{ review.rater.display_name }}</a><p class="muted small">For {{ review.meetup.offer.listing.title }}</p><p>{{ review.comment }}</p></div></article>{% empty %}<p class="muted">Ratings appear after a completed exchange.</p>{% endfor %}</section></div></div>
+{% endblock %}

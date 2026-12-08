@@ -1,0 +1,74 @@
+{% extends "core/app_base.html" %}
+{% block title %}Messages{% endblock %}
+{% block content %}
+<div class="chat {% if thread %}has-thread{% endif %}">
+  <nav class="chat-list" aria-label="Conversations">
+    <h1>Messages</h1>
+    <div class="chat-tabs">
+      <a {% if not archived %}class="on" aria-current="page"{% endif %} href="{% url 'inbox' %}">Active</a>
+      <a {% if archived %}class="on" aria-current="page"{% endif %} href="{% url 'inbox' %}?view=archived">Archived</a>
+    </div>
+    {% for c in conversations %}
+    <a class="chat-item {% if thread.offer.pk == c.offer.pk %}on{% endif %}" href="{% url 'chat' c.offer.pk %}">
+      {% include "core/avatar.html" with person=c.other size="lg" dot=True %}
+      <span class="chat-item-text">
+        <b>{{ c.other.display_name }}{% if c.other.is_online %}<span class="sr-only"> (online)</span>{% endif %}</b>
+        <small>{{ c.offer.listing.title }}</small>
+        <small class="chat-preview">{{ c.preview }}</small>
+      </span>
+      {% if c.unread %}<span class="chat-unread" aria-label="{{ c.unread }} unread">{{ c.unread }}</span>{% endif %}
+    </a>
+    {% empty %}<p class="muted small chat-none">{% if archived %}Nothing archived yet. Chats move here when a trade ends.{% else %}No active chats. They start when you send or receive an offer.{% endif %}</p>{% endfor %}
+  </nav>
+
+  <section class="chat-thread">
+  {% if thread %}
+    <header class="chat-head">
+      <a class="link chat-back" href="{% url 'inbox' %}{% if archived %}?view=archived{% endif %}">Back</a>
+      {% include "core/avatar.html" with person=thread.other size="lg" %}
+      <div>
+        <b><a href="{% url 'student_shop' thread.other.pk %}">{{ thread.other.display_name }}</a></b>
+        <span class="presence {% if thread.trust.online %}on{% endif %}" id="chatPresence">{{ thread.trust.presence }}</span>
+        <small>{% if thread.trust.verified %}Verified WMSU student{% else %}Not verified yet{% endif %}, {% if thread.trust.ratings %}★ {{ thread.trust.rating }} from {{ thread.trust.ratings }}{% else %}no ratings yet{% endif %}, {{ thread.trust.exchanges }} completed</small>
+      </div>
+    </header>
+
+    <div class="chat-offer">
+      <a class="chat-thumb" href="{% url 'product' thread.offer.listing.pk %}" aria-label="View listing">{% if thread.photo %}<img src="{{ thread.photo }}" alt="">{% endif %}</a>
+      {% if thread.item_photo %}<span aria-hidden="true">⇄</span><a class="chat-thumb" href="{{ thread.item_photo }}" target="_blank" rel="noopener" aria-label="Offered item photo"><img src="{{ thread.item_photo }}" alt=""></a>{% endif %}
+      <div class="chat-offer-text">
+        <b>{{ thread.offer.listing.title }}</b>
+        <small>{{ thread.summary }}</small>
+        <small><span class="status {{ thread.offer.status }}">{{ thread.offer.get_status_display }}</span></small>
+      </div>
+      {% if thread.can_decide %}
+        <button type="button" class="btn btn-ghost" data-act="declined">Decline</button>
+        <button type="button" class="btn btn-primary" data-act="accepted">Accept</button>
+      {% else %}
+        <a class="link" href="{% url 'offers' %}">Meetup details</a>
+      {% endif %}
+    </div>
+
+    <div class="chat-log" id="chatLog" aria-live="polite"></div>
+
+    {% if thread.open %}
+    <div class="chat-quick" id="chatQuick">
+      <button type="button">Is this still available?</button>
+      <button type="button">Can you send more photos?</button>
+      <button type="button">What time can you meet?</button>
+    </div>
+    <form class="chat-form" id="chatForm">
+      <input id="chatInput" maxlength="1000" autocomplete="off" placeholder="Write a message" aria-label="Message">
+      <button class="btn btn-primary" type="submit">Send</button>
+    </form>
+    {% else %}<p class="chat-closed">{% if thread.offer.status == "completed" %}Trade completed. This chat is archived. <a class="link" href="{% url 'offers' %}">Leave or update your review</a>{% else %}This offer is closed, so the chat is archived.{% endif %}</p>{% endif %}
+    {{ thread.messages|json_script:"chat-messages" }}
+  {% else %}
+    <p class="muted chat-none">Pick a conversation to read it.</p>
+  {% endif %}
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if thread %}<script>Swappi.initChat({{ thread.offer.pk }});</script>{% endif %}
+{% endblock %}

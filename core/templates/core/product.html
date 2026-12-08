@@ -1,0 +1,123 @@
+{% extends "core/app_base.html" %}
+{% block title %}{{ listing.title }}{% endblock %}
+{% block content %}
+<article class="product">
+  <div class="gallery">
+    <div class="gallery-stage">
+      <div class="gallery-track" id="track" tabindex="0" aria-label="Photos and video, swipe to see more">
+        {% for m in media %}<figure class="slide">{% if m.video %}<video src="{{ m.url }}" controls playsinline preload="metadata"></video>{% else %}<img src="{{ m.url }}" alt="{{ listing.title }}, photo {{ forloop.counter }}">{% endif %}</figure>
+        {% empty %}<figure class="slide"><p class="muted">No photo provided</p></figure>{% endfor %}
+      </div>
+      {% if media|length > 1 %}<button type="button" class="slide-btn prev" data-step="-1" aria-label="Previous">‹</button><button type="button" class="slide-btn next" data-step="1" aria-label="Next">›</button>{% endif %}
+    </div>
+    {% if media|length > 1 %}<div class="gallery-thumbs">
+      {% for m in media %}<button type="button" data-slide="{{ forloop.counter0 }}" {% if forloop.first %}class="on"{% endif %} aria-label="{% if m.video %}Video{% else %}Photo {{ forloop.counter }}{% endif %}">{% if m.video %}<span>▶ Video</span>{% else %}<img src="{{ m.url }}" alt="">{% endif %}</button>{% endfor %}
+    </div>{% endif %}
+  </div>
+
+  <div class="product-info">
+    <h1>{{ listing.title }}</h1>
+    <p>{% if listing.price != None and listing.is_for_sale %}<span class="m-price">₱{{ listing.price|floatformat:"-2g" }}</span>{% else %}<span class="m-price">Swap only</span>{% endif %}</p>
+
+    <div class="condition-box {% if listing.condition == 'damaged' %}flawed{% endif %}">
+      <strong>{{ listing.get_condition_display }}</strong>
+      <p>{{ condition_help }}</p>
+      {% if listing.damage_note %}<p><b>Damage:</b> {{ listing.damage_note }}</p>{% endif %}
+    </div>
+
+    <dl class="trust">
+      <div><dt>Category</dt><dd>{{ listing.category }}</dd></div>
+      {% if listing.size %}<div><dt>Size</dt><dd>{{ listing.size }}</dd></div>{% endif %}
+      {% if listing.color %}<div><dt>Color</dt><dd>{{ listing.color }}</dd></div>{% endif %}
+      {% if listing.is_for_trade %}<div><dt>Open to swapping for</dt><dd>{{ listing.trade_for|default:"Offers" }}</dd></div>{% endif %}
+      <div><dt>Meet up at</dt><dd>{{ listing.meetup_spot }}</dd></div>
+      <div><dt>Listed</dt><dd>{{ listing.created_at|date:"M j, Y" }}</dd></div>
+    </dl>
+    <p class="muted small">Check the item in person before paying. No online payments.</p>
+    {% if chat_offer %}<a class="link" href="{% url 'chat' chat_offer.pk %}">Message {{ seller.display_name }} about your offer</a>{% elif not own %}<p class="muted small">Send an offer to start chatting with the seller.</p>{% endif %}
+
+    {% if own %}<p class="note-line">This is your listing.</p>
+    {% if listing.status == "active" %}<a class="btn btn-ghost" href="{% url 'edit_listing' listing.pk %}">Edit listing</a>{% endif %}
+    {% elif listing.status != "active" %}<p class="note-line">This item is no longer available.</p>
+    {% else %}
+    <div class="actions" id="actions">
+      <button type="button" class="btn btn-ghost" id="saveBtn" aria-pressed="{{ saved|yesno:'true,false' }}">{{ saved|yesno:"Saved,Save" }}</button>
+      <button type="button" class="btn btn-primary" id="offerOpen">Make an offer</button>
+    </div>
+    <div class="offer" id="offerBox" hidden>
+      <div class="seg" id="offerType">
+        {% if listing.is_for_sale %}<button type="button" data-v="cash">Cash</button>{% endif %}
+        {% if listing.is_for_trade %}<button type="button" data-v="swap">Swap</button>{% endif %}
+      </div>
+      <input id="offerCash" type="number" min="1" placeholder="Your offer (PHP)" aria-label="Your offer in pesos">
+      <div class="offer-photo-field" id="offerPhotoField" hidden>
+        <input id="offerPhotoInput" class="offer-photo-input" type="file" accept="image/*" aria-label="Upload a photo of your swap item">
+        <label class="offer-photo-card" for="offerPhotoInput">
+          <span class="offer-photo-add" aria-hidden="true">+</span>
+          <img id="offerPhotoPreview" class="offer-photo-preview" alt="Preview of your swap item" hidden>
+          <span class="offer-photo-copy"><strong>Required photo (no AI)</strong><small id="offerPhotoHint">Upload a real photo of the item you want to swap.</small></span>
+        </label>
+        <p class="offer-photo-error" id="offerPhotoErr" role="alert"></p>
+      </div>
+      <input id="offerSwap" type="text" maxlength="300" placeholder="What would you swap, and its condition?" aria-label="Your swap item" hidden>
+      <label class="small" for="offerSpot">Meetup spot</label>
+      <select id="offerSpot">{% for value, label in spots %}<option value="{{ value }}" {% if value == listing.meetup_spot %}selected{% endif %}>{{ label }}</option>{% endfor %}</select>
+      <button type="button" class="btn btn-primary btn-block" id="offerSend">Send offer</button>
+    </div>
+
+    <button class="report-link" id="reportOpen" type="button">Report this listing</button>
+    <div class="report-box" id="reportBox" hidden>
+      <label class="small" for="reportReason"><strong>What's wrong with this listing?</strong></label>
+      <select id="reportReason">
+        <option>Suspicious or scam activity</option>
+        <option>Fake or misleading photos</option>
+        <option>Item condition is not as described</option>
+        <option>Prohibited item</option>
+        <option>Seller was unresponsive or no-show</option>
+        <option>Other</option>
+      </select>
+      <button class="btn btn-primary" id="reportSend" type="button">Submit report</button>
+    </div>
+    {% endif %}
+  </div>
+</article>
+
+<section class="product-block">
+  <h2>Description</h2>
+  <p>{{ listing.description|default:"No description provided."|linebreaksbr }}</p>
+</section>
+
+<section class="product-block seller-block">
+  <div>
+    <div class="profile-id">{% include "core/avatar.html" with person=seller size="lg" dot=True %}<div><h2>{{ seller.display_name }}</h2>{% include "core/presence.html" with person=seller %}</div></div>
+    <p><span class="status {% if trust.verified %}completed{% else %}pending{% endif %}">{% if trust.verified %}Verified WMSU student{% else %}Not verified yet{% endif %}</span></p>
+    {% if seller.bio %}<p class="small">{{ seller.bio }}</p>{% endif %}
+    <p><a class="link" href="{% url 'student_shop' seller.pk %}">Visit shop</a></p>
+  </div>
+  <dl class="trust">
+    <div><dt>Rating</dt><dd>{% if trust.ratings %}★ {{ trust.rating }} from {{ trust.ratings }} student{{ trust.ratings|pluralize }}{% else %}No ratings yet{% endif %}</dd></div>
+    <div><dt>Completed exchanges</dt><dd>{{ trust.exchanges }}</dd></div>
+    <div><dt>Different traders</dt><dd>{{ trust.partners }}</dd></div>
+    {% if trust.college %}<div><dt>College</dt><dd>{{ trust.college }}</dd></div>{% endif %}
+    <div><dt>On Swappi since</dt><dd>{{ trust.joined }}</dd></div>
+  </dl>
+</section>
+
+<section class="product-block">
+  <h2>Shop reviews</h2>
+  {% for r in reviews %}<div class="review">
+    <p><b>{{ r.rater.display_name }}</b> <span class="review-stars" aria-label="{{ r.stars }} out of 5">★ {{ r.stars }}/5</span> <span class="muted small">{{ r.created_at|date:"M j, Y" }} for {{ r.meetup.offer.listing.title }}</span></p>
+    {% if r.comment %}<p>{{ r.comment }}</p>{% endif %}
+  </div>{% empty %}<p class="muted">No reviews yet. They appear after a completed meetup.</p>{% endfor %}
+</section>
+
+{% if more %}<section class="product-more">
+  <h2>More from this shop</h2>
+  <div class="grid">
+    {% for item in more %}<a class="card-item" href="{% url 'product' item.id %}"><div class="thumb">{% if item.photo %}<img src="{{ item.photo }}" alt="">{% endif %}</div><h3>{{ item.title }}</h3><p class="price">{% if item.price != None %}₱{{ item.price|floatformat:"-2g" }}{% else %}Swap only{% endif %}</p></a>{% endfor %}
+  </div>
+</section>{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>Swappi.initProduct({{ listing.pk }}, "{% url 'offers' %}");</script>
+{% endblock %}

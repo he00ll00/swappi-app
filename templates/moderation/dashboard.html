@@ -1,0 +1,45 @@
+{% extends "moderation/base_staff.html" %}
+{% block title %}Admin dashboard{% endblock %}
+{% block staff %}
+<header class="staff-head">
+  <div><h1>Dashboard</h1><p class="muted">What is waiting for you, and what has been happening</p></div>
+</header>
+
+<nav class="kpis" aria-label="Review queues">
+  <a class="kpi k1" href="{% url 'moderation:verification_queue' %}"><span>Student verification</span><strong>{{ pending_verifications }}</strong><small>waiting for review</small></a>
+  <a class="kpi k2" href="{% url 'moderation:report_queue' %}"><span>Reported listings</span><strong>{{ open_reports }}</strong><small>open reports</small></a>
+  <a class="kpi k3" href="{% url 'moderation:dispute_queue' %}"><span>Meetup disputes</span><strong>{{ open_disputes }}</strong><small>open disputes</small></a>
+</nav>
+
+<dl class="totals">
+  <div class="t1"><dt>Verified students</dt><dd>{{ totals.verified }}</dd></div>
+  <div class="t2"><dt>Active listings</dt><dd>{{ totals.listings }}</dd></div>
+  <div class="t3"><dt>Completed trades</dt><dd>{{ totals.trades }}</dd></div>
+</dl>
+
+<div class="staff-columns">
+  <div class="row-card">
+    <strong>Newest students</strong>
+    <table class="table">
+      <thead><tr><th>Name</th><th>Joined</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for s in students %}
+        <tr>
+          <td><span class="who">{% include "core/avatar.html" with person=s %}<span>{{ s.get_full_name|default:s.display_name }}<small class="muted">{{ s.email }}</small></span></span></td>
+          <td class="when">{{ s.date_joined|date:"M j, Y" }}</td>
+          <td>{% if s.verification_status == "pending" or s.verification_status == "needs_info" %}<a class="status pending" href="{% url 'moderation:verification_queue' %}">Review now</a>{% else %}<span class="status {% if s.is_verified %}completed{% endif %}">{{ s.get_verification_status_display }}</span>{% endif %}</td>
+        </tr>
+      {% empty %}<tr><td colspan="3" class="muted">No students yet.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="row-card">
+    <div class="card-title"><strong>Recent activity</strong><a class="link" href="{% url 'moderation:audit_log' %}">View all</a></div>
+    <ul class="activity">
+      {% for e in activity %}<li><b>{{ e.action }}</b>{% if e.target %} <span>{{ e.target }}</span>{% endif %}<small class="muted">{{ e.actor_email|default:"Not signed in" }}, {{ e.created_at|timesince }} ago</small></li>
+      {% empty %}<li class="muted">Nothing recorded yet.</li>{% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

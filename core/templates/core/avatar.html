@@ -1,0 +1,1 @@
+<span class="avatar {{ size }}">{% if person.avatar_url %}<img src="{{ person.avatar_url }}" alt="">{% else %}<span aria-hidden="true">{{ person.initial }}</span>{% endif %}{% if dot and person.is_online %}<i class="avatar-dot" title="Online"></i>{% endif %}</span>

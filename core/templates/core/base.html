@@ -1,4 +1,4 @@
-﻿{% load static %}<!doctype html>
+{% load static %}<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -6,8 +6,9 @@
 <title>{% block title %}Swappi{% endblock %} · Swappi</title>
 <link rel="icon" href="{% static 'core/img/logo.svg' %}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{% static 'core/css/swappi.css' %}">
+{% block extra_styles %}{% endblock %}
 </head>
 <body class="{% block body_class %}{% endblock %}">
 {% block body %}{% endblock %}

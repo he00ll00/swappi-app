@@ -1,0 +1,36 @@
+{% extends "moderation/base_staff.html" %}
+{% block title %}Audit log{% endblock %}
+{% block staff %}
+<header class="staff-head">
+  <div><h1>Audit log</h1><p class="muted">Who did what, and when. Entries cannot be edited here.</p></div>
+  <a class="btn btn-ghost" href="?{{ query }}{% if query %}&amp;{% endif %}export=csv">Export CSV</a>
+</header>
+
+<div class="row-card">
+  <form class="log-filter" method="get">
+    <input type="search" name="q" value="{{ q }}" placeholder="Search email, action or item" aria-label="Search the log">
+    <button class="btn btn-primary" type="submit">Search</button>
+  </form>
+
+  <table class="table">
+    <thead><tr><th>When</th><th>Who</th><th>Type</th><th>Action</th><th>About</th></tr></thead>
+    <tbody>
+    {% for e in page %}
+      <tr>
+        <td class="when">{{ e.created_at|date:"M j, Y" }}<br><small class="muted">{{ e.created_at|date:"g:i:s A" }}</small></td>
+        <td>{{ e.actor_email|default:"Not signed in" }}{% if e.ip %}<br><small class="muted">{{ e.ip }}</small>{% endif %}</td>
+        <td><span class="status log-{{ e.category }}">{{ e.get_category_display }}</span></td>
+        <td><strong>{{ e.action }}</strong></td>
+        <td>{{ e.target }}{% if e.detail %}<br><small class="muted">{{ e.detail }}</small>{% endif %}</td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="muted">Nothing recorded yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+
+  {% if page.paginator.num_pages > 1 %}<nav class="pager" aria-label="Pages">
+    {% if page.has_previous %}<a class="link" href="?{{ query }}&amp;page={{ page.previous_page_number }}">Newer</a>{% endif %}
+    <span class="muted">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="link" href="?{{ query }}&amp;page={{ page.next_page_number }}">Older</a>{% endif %}
+  </nav>{% endif %}
+</div>
+{% endblock %}

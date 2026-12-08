@@ -1,0 +1,39 @@
+{% extends "core/app_base.html" %}
+{% block title %}Edit {{ listing.title }}{% endblock %}
+{% block content %}
+<div class="create-head">
+  <div><h1 class="h-lg">Edit listing</h1><p class="muted small">Buyers see these changes right away.</p></div>
+  <a class="link" href="{% url 'product' listing.pk %}">Cancel</a>
+</div>
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<form class="create" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <section class="card">
+    <div class="card-head"><strong>Photos</strong><span class="muted small">Tick to remove</span></div>
+    <div class="photo-grid">
+      {% for p in listing.photos.all %}<label class="edit-photo"><img src="{{ p.image.url }}" alt="Photo {{ forloop.counter }}"><span><input type="checkbox" name="remove_photo" value="{{ p.pk }}"> Remove</span></label>{% endfor %}
+    </div>
+    <div class="field"><label for="photos">Add photos (6 in total)</label><input id="photos" type="file" name="photos" accept="image/*" multiple></div>
+    <div class="field"><label for="video">{% if listing.video %}Replace video{% else %}Add a video{% endif %} (under 25 MB)</label><input id="video" type="file" name="video" accept="video/mp4,video/webm,video/quicktime"></div>
+    {% if listing.video %}<label class="check"><input type="checkbox" name="remove_video"> Remove the current video</label>{% endif %}
+  </section>
+
+  <section class="card">
+    <div class="field"><label for="title">Item title</label><input id="title" name="title" maxlength="100" required value="{{ form.title.value|default_if_none:'' }}">{{ form.title.errors }}</div>
+    <div class="two">
+      <div class="field"><label for="category">Category</label>
+        <select id="category" name="category">{% for c in categories %}<option value="{{ c.pk }}" {% if c.pk|stringformat:"s" == form.category.value|stringformat:"s" %}selected{% endif %}>{{ c }}</option>{% endfor %}</select>{{ form.category.errors }}</div>
+      <div class="field"><label for="condition">Condition</label>
+        <select id="condition" name="condition">{% for value, label in form.fields.condition.choices %}{% if value %}<option value="{{ value }}" {% if value == form.condition.value %}selected{% endif %}>{{ label }}</option>{% endif %}{% endfor %}</select>{{ form.condition.errors }}</div>
+    </div>
+    <div class="field"><label for="damage">What is damaged? (required for minor damage)</label><input id="damage" name="damage_note" maxlength="150" value="{{ form.damage_note.value|default_if_none:'' }}">{{ form.damage_note.errors }}</div>
+    <div class="field"><label for="type">Listing type</label>
+      <select id="type" name="listing_type">{% for value, label in form.fields.listing_type.choices %}{% if value %}<option value="{{ value }}" {% if value == form.listing_type.value %}selected{% endif %}>{{ label }}</option>{% endif %}{% endfor %}</select></div>
+    <div class="field"><label for="price">Price in PHP (for sale)</label><input id="price" name="price" type="number" min="1" step="any" value="{{ form.price.value|default_if_none:'' }}">{{ form.price.errors }}</div>
+    <div class="field"><label for="trade">Open to swapping for (for trade)</label><input id="trade" name="trade_for" maxlength="150" value="{{ form.trade_for.value|default_if_none:'' }}">{{ form.trade_for.errors }}</div>
+    <div class="field"><label for="desc">Description</label><textarea id="desc" name="description" rows="3" maxlength="400">{{ form.description.value|default_if_none:'' }}</textarea></div>
+    <button class="btn btn-primary btn-block" type="submit">Save changes</button>
+  </section>
+</form>
+{% endblock %}

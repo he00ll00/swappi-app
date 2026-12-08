@@ -1,4 +1,4 @@
-﻿{% extends "core/app_base.html" %}
+{% extends "core/app_base.html" %}
 {% block title %}Create a listing{% endblock %}
 {% block content %}
 <div class="create-head">
@@ -17,20 +17,34 @@
     </div>
     <p class="muted small">Use clear, real photos of your item.</p>
     <small class="error" id="photoErr"></small>
+    <div class="field video-field"><label for="video">Video (optional)</label>
+      <input id="video" type="file" accept="video/mp4,video/webm,video/quicktime">
+      <small class="muted small">One clip under 25 MB. Show the item from all sides, including any damage.</small>
+      <video id="videoPreview" controls playsinline hidden></video>
+      <small class="error" id="videoErr"></small></div>
   </section>
 
   <section class="card fields">
     <div class="field"><label for="title">Item title</label><input id="title" maxlength="60" placeholder="e.g. White short sleeve blazer"><small class="error"></small></div>
+    <div class="field"><label for="desc">Description</label><textarea id="desc" rows="3" maxlength="400" placeholder="Size, wear, anything buyers should know."></textarea><small class="error"></small></div>
+    <div><button class="link" id="suggestCategory" type="button" data-url="{% url 'category_suggestion' %}">Suggest a category</button>
+      <small class="muted" id="suggestionStatus" role="status"></small></div>
     <div class="two">
       <div class="field"><label for="category">Category</label>
-        <select id="category"><option value="">Select</option>{% for c in categories %}<option>{{ c }}</option>{% endfor %}</select><small class="error"></small></div>
+        <select id="category"><option value="">Select</option>{% for c in categories %}<option value="{{ c.pk }}">{{ c }}</option>{% endfor %}</select><small class="error"></small></div>
       <div class="field"><label for="condition">Condition</label>
-        <select id="condition"><option value="">Select</option><option>New</option><option>Like new</option><option>Good</option><option>Fair</option></select><small class="error"></small></div>
+        <select id="condition"><option value="">Select</option>
+          <option value="new" data-help="Never used or worn.">New</option>
+          <option value="worn_once" data-help="Used once or twice. No stains, tears or marks.">Worn once or twice</option>
+          <option value="used" data-help="Used many times. Normal wear, nothing torn, stained or broken.">Used, no damage</option>
+          <option value="damaged" data-help="Has a flaw. Describe it below and photograph it.">Has minor damage</option>
+        </select><small class="muted small" id="conditionHelp"></small><small class="error"></small></div>
     </div>
+    <div class="field" id="damageField" hidden><label for="damage">What is damaged?</label><input id="damage" maxlength="150" placeholder="e.g. Small stain on the left sleeve"><small class="error"></small></div>
     <div class="field"><label>Listing type</label>
       <div class="seg wide" id="listType"><button type="button" data-v="sale" class="on">For sale</button><button type="button" data-v="trade">For trade</button><button type="button" data-v="both">Sale or trade</button></div></div>
     <div class="field" id="priceField"><label for="price">Price (PHP)</label><div class="prefix"><span>₱</span><input id="price" type="number" min="1" placeholder="0"></div><small class="error"></small></div>
-    <div class="field"><label for="desc">Description</label><textarea id="desc" rows="3" maxlength="400" placeholder="Size, wear, anything buyers should know."></textarea><small class="error"></small></div>
+
     <div class="field" id="swapField" hidden><label for="swapFor">Open to swapping for</label><input id="swapFor" placeholder="e.g. A crochet top, size S–M"><small class="error"></small></div>
     <p class="muted small">Campus meetups only. No online payments.</p>
     <button class="btn btn-primary btn-block" type="submit">Publish listing</button>

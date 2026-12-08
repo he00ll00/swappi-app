@@ -1,0 +1,38 @@
+{% extends "core/signup_base.html" %}
+{% block title %}Enrollment verification{% endblock %}
+{% block heading %}{% if can_submit %}Upload your COR{% elif user.verification_status == "rejected" %}Enrollment request declined{% else %}Awaiting staff review{% endif %}{% endblock %}
+{% block card %}
+  {% if latest.admin_note %}<div class="staff-note"><strong>Staff feedback</strong><p>{{ latest.admin_note }}</p></div>{% endif %}
+  {% if can_submit %}
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div class="field"><label for="{{ form.student_id.id_for_label }}">{{ form.student_id.label }}</label>{{ form.student_id }}
+        {% for error in form.student_id.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}</div>
+      <div class="field"><label for="{{ form.enrollment_proof.id_for_label }}">{{ form.enrollment_proof.label }}</label>
+        <div class="upload">{{ form.enrollment_proof }}<img id="corPreview" alt="Preview of your COR" hidden></div>
+        <small class="muted small">{{ form.enrollment_proof.help_text }}</small>
+        {% for error in form.enrollment_proof.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}</div>
+      <button class="btn btn-primary btn-block" type="submit">Submit for review</button>
+    </form>
+  {% elif user.verification_status == "rejected" %}
+    <p class="signup-message">Staff declined your enrollment request. Marketplace access is restricted.</p>
+  {% else %}
+    <p class="signup-message">Your COR was submitted. Check back here for the decision. Approval unlocks your shop and the marketplace.</p>
+    <a class="btn btn-ghost btn-block" href="{% url 'enrollment' %}">Check status</a>
+  {% endif %}
+{% endblock %}
+{% block foot %}<form method="post" action="{% url 'logout' %}">{% csrf_token %}
+  {% if can_submit %}Your account is saved. <button class="link" type="submit">Finish later</button>
+  {% else %}<button class="link" type="submit">Log out</button>{% endif %}
+</form>{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var input = document.querySelector('.upload input'), preview = document.getElementById('corPreview');
+  if (input) input.addEventListener('change', function () {
+    preview.hidden = !this.files[0];
+    if (this.files[0]) preview.src = URL.createObjectURL(this.files[0]);
+  });
+})();
+</script>
+{% endblock %}

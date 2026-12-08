@@ -1,0 +1,68 @@
+{% extends "core/signup_base.html" %}
+{% block title %}Create account{% endblock %}
+{% block heading %}Create your account{% endblock %}
+{% block card %}
+<form method="post" id="signupForm">
+  {% csrf_token %}
+  {% for error in form.non_field_errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
+
+  <div class="two">
+    <div class="field"><label for="{{ form.first_name.id_for_label }}">First name</label>{{ form.first_name }}
+      {% for error in form.first_name.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}</div>
+    <div class="field"><label for="{{ form.last_name.id_for_label }}">Last name</label>{{ form.last_name }}
+      {% for error in form.last_name.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}</div>
+  </div>
+
+  <div class="field"><label for="{{ form.email.id_for_label }}">WMSU email</label>{{ form.email }}
+    {% if form.email.errors %}{% for error in form.email.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}
+    {% else %}<small class="muted small">Must end in @wmsu.edu.ph</small>{% endif %}</div>
+
+  <div class="two">
+    <div class="field"><label for="{{ form.password1.id_for_label }}">Password</label>{{ form.password1 }}
+      {% for error in form.password1.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}</div>
+    <div class="field"><label for="{{ form.password2.id_for_label }}">Confirm password</label>{{ form.password2 }}
+      {% for error in form.password2.errors %}<small class="error" role="alert">{{ error }}</small>{% endfor %}</div>
+  </div>
+
+  <div class="strength" id="strength" data-level="0">
+    <p><span>Password strength</span><b id="strengthLabel" aria-live="polite">Not entered</b></p>
+    <div class="strength-track"><i></i></div>
+  </div>
+  <ul class="pw-rules" id="pwRules">
+    <li data-rule="length">At least 8 characters</li>
+    <li data-rule="cases">Lowercase and uppercase letters</li>
+    <li data-rule="number">At least 1 number</li>
+    <li data-rule="symbol">At least 1 symbol</li>
+    <li data-rule="match">Both passwords match</li>
+  </ul>
+  <label class="check"><input type="checkbox" id="showPw"> Show passwords</label>
+
+  <button type="submit" class="btn btn-primary btn-block">Continue</button>
+</form>
+{% endblock %}
+{% block foot %}<p>Already have an account? <a class="link" href="{% url 'login' %}">Log in</a></p>{% endblock %}
+{% block scripts %}
+<script>
+(function () {
+  var first = document.getElementById('{{ form.password1.id_for_label }}');
+  var second = document.getElementById('{{ form.password2.id_for_label }}');
+  var levels = ['Weak', 'Weak', 'Fair', 'Good', 'Strong'];
+  function check() {
+    var value = first.value;
+    var met = {length: value.length >= 8, cases: /[a-z]/.test(value) && /[A-Z]/.test(value),
+      number: /\d/.test(value), symbol: /[^A-Za-z0-9\s]/.test(value), match: value !== '' && value === second.value};
+    document.querySelectorAll('#pwRules li').forEach(function (li) { li.classList.toggle('met', met[li.dataset.rule]); });
+    var score = ['length', 'cases', 'number', 'symbol'].filter(function (rule) { return met[rule]; }).length;
+    var level = value ? Math.max(score, 1) : 0;
+    document.getElementById('strength').dataset.level = level;
+    document.getElementById('strengthLabel').textContent = value ? (score === 4 && value.length >= 12 ? 'Very strong' : levels[score]) : 'Not entered';
+  }
+  first.addEventListener('input', check);
+  second.addEventListener('input', check);
+  check();
+  document.getElementById('showPw').addEventListener('change', function () {
+    first.type = second.type = this.checked ? 'text' : 'password';
+  });
+})();
+</script>
+{% endblock %}

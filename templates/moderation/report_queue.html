@@ -1,0 +1,28 @@
+{% extends "moderation/base_staff.html" %}
+{% block title %}Reported listings{% endblock %}
+{% block staff %}
+<h1>Reported listings</h1>
+<div class="row-card">
+  <strong>Review queue</strong>
+  <table class="table">
+    <thead><tr><th>Name or listing</th><th>Reason</th><th>Status</th><th>Decision</th></tr></thead>
+    <tbody>
+    {% for r in queue %}
+      <tr>
+        <td><strong>{% if r.listing %}{{ r.listing.title }}{% else %}{{ r.reported_user.display_name }}{% endif %}</strong>{% if r.listing and r.reported_user %}<br><small class="muted">Sold by {{ r.reported_user.get_full_name|default:r.reported_user.display_name }}</small>{% endif %}<br><small class="muted">Reported by {{ r.reporter.display_name }} · {{ r.created_at|date:"M d" }}</small>{% if r.details %}<br><small>{{ r.details }}</small>{% endif %}</td>
+        <td>{{ r.get_reason_display }}</td>
+        <td>{{ r.get_status_display }}</td>
+        <td>
+          <form method="post" action="{% url 'moderation:report_decide' r.pk %}" class="inline-form">{% csrf_token %}
+            <input name="note" aria-label="Decision note" placeholder="Note (optional)" maxlength="255">
+            {% if r.listing %}<button name="action" value="remove_listing" class="btn btn-primary btn-sm">Remove listing</button>{% endif %}
+            <button name="action" value="reviewing" class="btn btn-ghost btn-sm">Mark reviewing</button>
+            <button name="action" value="dismiss" class="btn btn-ghost btn-sm">Dismiss</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="4" class="muted">No open reports.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

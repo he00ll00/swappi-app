@@ -6,54 +6,45 @@
  <section class="login-brand">
   <img class="login-logo" src="{% static 'core/img/logo.svg' %}" alt="Swappi logo">
   <div class="login-name">Swappi</div>
-  <p class="login-tag">Buy, sell &amp; swap within WMSU.</p>
+  <p class="login-tag">{% block tagline %}Buy, sell &amp; swap within WMSU.{% endblock %}</p>
  </section>
  <section class="auth login-card">
-  <h1>Welcome back</h1>
-  <p class="muted">Your next great find is waiting.</p>
+  <h1>{% block heading %}Log in to Swappi{% endblock %}</h1>
+  <p class="muted">{% block intro %}Use your student email{% endblock %}</p>
 
-  <form id="loginForm" novalidate>
+  {% block auth_form %}<form method="post">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next }}">
+    {% for error in form.non_field_errors %}<p class="error" role="alert">{{ error }}</p>{% endfor %}
     <div class="field">
-      <label for="email">Student email</label>
-      <input id="email" type="email" placeholder="Enter your student email" autocomplete="email">
-      <small class="error" id="emailErr"></small>
+      <label for="email">{% block email_label %}Student email{% endblock %}</label>
+      <input id="email" name="username" type="email" value="{{ form.username.value|default_if_none:'' }}" placeholder="{% block email_hint %}Enter your student email{% endblock %}" autocomplete="username" required>
+      {% for error in form.username.errors %}<small class="error">{{ error }}</small>{% endfor %}
     </div>
     <div class="field">
       <label for="password">Password</label>
       <div class="input-wrap">
-        <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+        <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
         <button type="button" class="eye" id="togglePw" aria-label="Show password">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
         </button>
       </div>
-      <small class="error" id="pwErr"></small>
+      {% for error in form.password.errors %}<small class="error">{{ error }}</small>{% endfor %}
     </div>
-    <a href="#" class="forgot">Forgot password?</a>
+    {% block recovery %}<a href="#" class="forgot">Forgot password?</a>{% endblock %}
     <button class="btn btn-primary btn-block" type="submit">Log in</button>
-  </form>
-  <p class="auth-alt"><span>New to Swappi?</span> <a href="#">Create account</a></p>
+  </form>{% endblock %}
+  {% block signup %}<p class="auth-alt"><span>New to Swappi?</span> <a href="{% url 'register' %}">Create account</a></p>{% endblock %}
  </section>
 </main>
 {% endblock %}
 {% block scripts %}
 <script>
-(function(){
-  var f = document.getElementById('loginForm');
-  document.getElementById('togglePw').addEventListener('click', function(){
-    var p = document.getElementById('password');
-    p.type = p.type === 'password' ? 'text' : 'password';
-  });
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    var em = document.getElementById('email'), pw = document.getElementById('password'), ok = true;
-    var emailOk = /^[^\s@]+@([a-z0-9-]+\.)*wmsu\.edu\.ph$/i.test(em.value.trim());
-    document.getElementById('emailErr').textContent = emailOk ? '' : 'Use your WMSU student email (name@wmsu.edu.ph).';
-    em.classList.toggle('invalid', !emailOk);
-    var pwOk = pw.value.length >= 6;
-    document.getElementById('pwErr').textContent = pwOk ? '' : 'Password must be at least 6 characters.';
-    pw.classList.toggle('invalid', !pwOk);
-    if (emailOk && pwOk) { try { localStorage.setItem('swappi_user', em.value.trim()); } catch(_){} location.href = "{% url 'discover' %}"; }
-  });
-})();
+document.getElementById('togglePw').addEventListener('click', function () {
+  const password = document.getElementById('password');
+  const show = password.type === 'password';
+  password.type = show ? 'text' : 'password';
+  this.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+});
 </script>
 {% endblock %}

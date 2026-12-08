@@ -1,0 +1,13 @@
+{% extends "core/app_base.html" %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="create-head"><div><h1 class="h-lg">Notifications</h1><p class="muted small">Decisions from staff about your account, listings and reports</p></div></div>
+<div class="offer-list">
+  {% for n in items %}
+  <article class="offer-card notice {% if not n.is_read %}unread{% endif %}">
+    <div><strong>{{ n.title }}</strong>{% if n.body %}<p>{{ n.body }}</p>{% endif %}
+      <p class="muted small">{{ n.created_at|date:"M j, Y, g:i A" }}</p></div>
+  </article>
+  {% empty %}<div class="empty"><p><strong>Nothing yet.</strong></p></div>{% endfor %}
+</div>
+{% endblock %}

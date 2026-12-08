@@ -1,0 +1,26 @@
+{% extends "core/workspace.html" %}{% load static %}
+{% block extra_styles %}<link rel="stylesheet" href="{% static 'moderation/css/queues.css' %}">{% endblock %}
+{% block brand_target %}{% url 'moderation:dashboard' %}{% endblock %}
+{% block logout_target %}{% url 'moderation:logout' %}{% endblock %}
+{% block role_label %}Staff account{% endblock %}
+{% block topbar_tools %}<strong class="staff-heading">Administration</strong>{% endblock %}
+{% block sidebar_links %}
+  <nav class="side-nav" aria-label="Staff navigation">
+    <a class="nav-link {% if section == 'overview' %}active{% endif %}" {% if section == 'overview' %}aria-current="page"{% endif %} href="{% url 'moderation:dashboard' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
+    <a class="nav-link {% if section == 'verification' %}active{% endif %}" {% if section == 'verification' %}aria-current="page"{% endif %} href="{% url 'moderation:verification_queue' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Student verification{% if pending_verifications %}<span class="badge hot">{{ pending_verifications }}</span>{% endif %}</a>
+    <a class="nav-link {% if section == 'reports' %}active{% endif %}" {% if section == 'reports' %}aria-current="page"{% endif %} href="{% url 'moderation:report_queue' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg>Reported listings{% if open_reports %}<span class="badge hot">{{ open_reports }}</span>{% endif %}</a>
+    <a class="nav-link {% if section == 'disputes' %}active{% endif %}" {% if section == 'disputes' %}aria-current="page"{% endif %} href="{% url 'moderation:dispute_queue' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg>Meetup disputes{% if open_disputes %}<span class="badge hot">{{ open_disputes }}</span>{% endif %}</a>
+    <a class="nav-link {% if section == 'audit' %}active{% endif %}" {% if section == 'audit' %}aria-current="page"{% endif %} href="{% url 'moderation:audit_log' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Audit log</a>
+    {% if user.is_superuser %}<a class="nav-link {% if section == 'staff' %}active{% endif %}" {% if section == 'staff' %}aria-current="page"{% endif %} href="{% url 'moderation:staff_list' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6"/></svg>Staff accounts</a>{% endif %}
+  </nav>
+{% endblock %}
+{% block content %}
+  {% include "partials/messages.html" %}
+  <section class="staff-queue">{% block staff %}{% endblock %}</section>
+{% endblock %}

@@ -1,9 +1,9 @@
-﻿{% extends "core/base.html" %}{% load static %}
-{% block body_class %}app{% endblock %}
-{% block body %}
-<aside class="sidebar">
-  <a class="brand" href="{% url 'discover' %}"><img src="{% static 'core/img/logo.svg' %}" alt=""><span>Swappi</span></a>
-  <a class="btn btn-primary nav-add" href="{% url 'create_listing' %}"><span>+</span> Add new listing</a>
+{% extends "core/workspace.html" %}
+{% block page_data %}
+{{ market_state|json_script:"market-state" }}
+{% endblock %}
+{% block sidebar_links %}
+<a class="btn btn-primary nav-add" href="{% url 'create_listing' %}"><span>+</span> Add new listing</a>
 
   <nav class="side-nav" aria-label="Main">
     <p class="nav-label">Marketplace</p>
@@ -17,42 +17,33 @@
     <p class="nav-label">My Swappi</p>
     <a class="nav-link {% if active == 'mylistings' %}active{% endif %}" href="{% url 'my_listings' %}">
       <svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>My listings<span class="badge" data-badge="listings" hidden></span></a>
+    <a class="nav-link {% if active == 'messages' %}active{% endif %}" href="{% url 'inbox' %}">
+      <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.8 7L3 21l2-6.2A8 8 0 1 1 21 12z"/></svg>Messages<span class="badge hot" data-badge="messages" hidden></span></a>
     <a class="nav-link {% if active == 'offers' %}active{% endif %}" href="{% url 'offers' %}">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Offers &amp; meetups<span class="badge hot" data-badge="offers" hidden></span></a>
 
-    <p class="nav-label">Categories</p>
-    <a class="nav-link sub" href="{% url 'discover' %}?cat=Clothing">Clothing</a>
-    <a class="nav-link sub" href="{% url 'discover' %}?cat=Books">Books</a>
-    <a class="nav-link sub" href="{% url 'discover' %}?cat=Uniforms">Uniforms</a>
-    <a class="nav-link sub" href="{% url 'discover' %}?cat=Gadgets">Gadgets</a>
-    <a class="nav-link sub" href="{% url 'discover' %}?cat=Other">Other</a>
-  </nav>
+    <a class="nav-link {% if active == 'settings' %}active{% endif %}" href="{% url 'settings' %}">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9L7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</a>
 
-  <div class="side-foot">
-    <div class="side-user">
-      <span class="avatar"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
-      <div><strong>You</strong><small>Verified WMSU student</small></div>
-    </div>
-  </div>
-</aside>
-<div class="main">
-  <header class="topbar">
-    <button class="menu-btn" id="menuBtn" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-    <label class="search">
+    <p class="nav-label">Categories</p>
+    {% for category in categories %}<a class="nav-link sub" href="{% url 'discover' %}?cat={{ category.name|urlencode }}">{{ category.name }}</a>{% endfor %}
+  </nav>
+{% endblock %}
+{% block topbar_tools %}
+<label class="search">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="search" type="search" placeholder="Search clothes, books, gadgets..." autocomplete="off">
+      <input id="search" type="search" placeholder="Search" aria-label="Search listings" autocomplete="off">
     </label>
-    <div class="top-actions">
-      <button class="icon-btn" aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></button>
-      <div class="profile-menu">
-        <button class="icon-btn" id="profileBtn" aria-label="Profile" aria-haspopup="true" aria-expanded="false" aria-controls="profileMenu"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></button>
-        <div class="profile-dropdown" id="profileMenu" hidden>
-          <a class="profile-logout" href="{% url 'login' %}" id="logout">Log out</a>
-        </div>
-      </div>
-    </div>
-  </header>
-  <main class="content">{% block content %}{% endblock %}</main>
-</div>
-<div class="scrim" id="scrim"></div>
+{% endblock %}
+{% block profile_links %}
+<a class="profile-logout" href="{% url 'my_shop' %}">My profile</a>
+<a class="profile-logout" href="{% url 'settings' %}">Settings</a>
+{% endblock %}
+{% block brand_target %}{% url 'discover' %}{% endblock %}
+{% block role_label %}
+{% if user.is_verified %}Verified WMSU student{% else %}{{ user.get_verification_status_display }}{% endif %}
+{% endblock %}
+{% block logout_target %}{% url 'logout' %}{% endblock %}
+{% block notifications %}
+<a class="icon-btn" href="{% url 'notifications' %}" aria-label="Notifications{% if alerts %}, {{ alerts }} unread{% endif %}"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>{% if alerts %}<span class="bell-count" aria-hidden="true">{{ alerts }}</span>{% endif %}</a>
 {% endblock %}

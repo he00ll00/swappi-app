@@ -1,0 +1,32 @@
+{% extends "core/app_base.html" %}
+{% block title %}Settings{% endblock %}
+{% block content %}
+<div class="create-head">
+  <div><h1 class="h-lg">Settings</h1><p class="muted small">Other students see your photo and bio.</p></div>
+  <a class="link" href="{% url 'my_shop' %}">View my profile</a>
+</div>
+{% if saved %}<p class="saved-note" role="status">Profile saved</p>{% endif %}
+
+<form class="card settings" method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  <div class="settings-photo">
+    {% include "core/avatar.html" with person=user size="xl" %}
+    <div class="field">
+      <label for="id_avatar">Profile photo</label>
+      {{ form.avatar }}{{ form.avatar.errors }}
+      {% if user.avatar_url %}<label class="check">{{ form.remove_avatar }} Remove photo and use my initial</label>{% endif %}
+    </div>
+  </div>
+  <div class="field">
+    <label for="id_bio">Bio</label>
+    {{ form.bio }}{{ form.bio.errors }}
+    <small class="muted small">Up to 280 characters. Say what you trade and when you can usually meet.</small>
+  </div>
+  <dl class="trust">
+    <div><dt>Name</dt><dd>{{ user.get_full_name|default:user.display_name }}</dd></div>
+    <div><dt>Student email</dt><dd>{{ user.email }}</dd></div>
+    <div><dt>Verification</dt><dd>{{ user.get_verification_status_display }}</dd></div>
+  </dl>
+  <button class="btn btn-primary" type="submit">Save changes</button>
+</form>
+{% endblock %}

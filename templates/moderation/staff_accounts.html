@@ -1,0 +1,43 @@
+{% extends "moderation/base_staff.html" %}
+{% block title %}Staff accounts{% endblock %}
+{% block staff %}
+<header class="staff-head">
+  <div><h1>Staff accounts</h1><p class="muted">Only the main admin can add or switch off staff</p></div>
+</header>
+
+{% if link %}<div class="row-card setup-link">
+  <strong>Send this link to {{ link.0 }}</strong>
+  <p class="muted">They use it once to set their password. It is shown only now and expires in 3 days.</p>
+  <input type="text" readonly value="{{ link.1 }}" aria-label="Password setup link" onfocus="this.select()">
+</div>{% endif %}
+
+<div class="row-card">
+  <strong>Add a staff member</strong>
+  <form class="staff-form" method="post">
+    {% csrf_token %}
+    {% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</div>{% endfor %}
+    <button class="btn btn-primary" type="submit">Add staff</button>
+  </form>
+</div>
+
+<div class="row-card">
+  <strong>Current staff</strong>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Role</th><th>Last sign-in</th><th>Status</th><th></th></tr></thead>
+    <tbody>
+    {% for p in people %}
+      <tr>
+        <td><span class="who">{% include "core/avatar.html" with person=p %}<span>{{ p.get_full_name|default:p.display_name }}<small class="muted">{{ p.email }}</small></span></span></td>
+        <td>{% if p.is_superuser %}Main admin{% else %}Staff{% endif %}</td>
+        <td class="when">{{ p.last_login|date:"M j, Y"|default:"Never" }}</td>
+        <td><span class="status {% if p.is_active %}completed{% endif %}">{% if p.is_active %}Active{% else %}Switched off{% endif %}</span></td>
+        <td>{% if not p.is_superuser %}<form class="inline-form" method="post" action="{% url 'moderation:staff_action' p.pk %}">{% csrf_token %}
+          {% if p.is_active %}<button class="btn btn-ghost" name="action" value="link">New password link</button><button class="btn btn-ghost" name="action" value="deactivate">Switch off</button>
+          {% else %}<button class="btn btn-ghost" name="action" value="reactivate">Switch on</button>{% endif %}
+        </form>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

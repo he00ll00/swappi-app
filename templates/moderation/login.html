@@ -1,0 +1,9 @@
+{% extends "core/login.html" %}
+{% block title %}Staff sign-in{% endblock %}
+{% block tagline %}WMSU marketplace administration{% endblock %}
+{% block heading %}Staff sign-in{% endblock %}
+{% block intro %}Sign in to review verifications, reports, and disputes.{% endblock %}
+{% block email_label %}Staff email{% endblock %}
+{% block email_hint %}Enter your staff email{% endblock %}
+{% block recovery %}{% endblock %}
+{% block signup %}{% for message in messages %}<p class="auth-alt" role="status">{{ message }}</p>{% endfor %}<p class="auth-alt">Need a staff account? Ask the main admin.</p>{% endblock %}

@@ -17,4 +17,6 @@ python manage.py runserver
 
 Open `http://127.0.0.1:8000/`. The project uses SQLite by default; `db.sqlite3` is local and is not committed.
 
-Listings are currently sample data and browser-local drafts. The app does not yet persist listings or swap offers through Django models.
+Students sign in at `/login/`. Staff sign in at `/staff/login/` and can review verification requests, listing reports, and meetup disputes. On a fresh database, run `python manage.py createsuperuser` to create a staff account, then use `/admin/` to create student accounts.
+
+Students can open My shop from the profile menu or visit a seller from an item. Published listings, saves, offers, reports, completed exchanges, and ratings use SQLite. Unpublished drafts are local to the signed-in student and browser. Listing and swap photos are stored under media/.

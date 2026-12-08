@@ -1,0 +1,56 @@
+{
+  "version": "category-v1-e82af60616",
+  "training": 470,
+  "test": 118,
+  "report": {
+    "books": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 26.0
+    },
+    "clothing": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 17.0
+    },
+    "dorm-home": {
+      "precision": 0.8529411764705882,
+      "recall": 0.9666666666666667,
+      "f1-score": 0.90625,
+      "support": 30.0
+    },
+    "gadgets": {
+      "precision": 0.9444444444444444,
+      "recall": 0.85,
+      "f1-score": 0.8947368421052632,
+      "support": 20.0
+    },
+    "school-supplies": {
+      "precision": 0.8571428571428571,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.75,
+      "support": 9.0
+    },
+    "shoes": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 16.0
+    },
+    "accuracy": 0.940677966101695,
+    "macro avg": {
+      "precision": 0.9424214130096482,
+      "recall": 0.9138888888888889,
+      "f1-score": 0.9251644736842106,
+      "support": 118.0
+    },
+    "weighted avg": {
+      "precision": 0.942300083875358,
+      "recall": 0.940677966101695,
+      "f1-score": 0.9392562444246209,
+      "support": 118.0
+    }
+  }
+}

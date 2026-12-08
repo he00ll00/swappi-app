@@ -1,0 +1,29 @@
+{% extends "moderation/base_staff.html" %}
+{% block title %}Student verification{% endblock %}
+{% block staff %}
+<h1>Student verification</h1>
+<div class="row-card">
+  <strong>Review queue</strong>
+  <table class="table">
+    <thead><tr><th>Name</th><th>Reason</th><th>Status</th><th>Proof</th><th>Decision</th></tr></thead>
+    <tbody>
+    {% for r in queue %}
+      <tr>
+        <td><strong>{{ r.user.display_name }}</strong><br><small class="muted">{{ r.user.email }} · ID {{ r.student_id }}</small></td>
+        <td>{{ r.reason_label }}</td>
+        <td>{{ r.get_status_display }}</td>
+        <td>{% if r.enrollment_proof %}<a class="link" href="{% url 'moderation:verification_proof' r.pk %}" target="_blank" rel="noopener">View proof</a>{% endif %}</td>
+        <td>
+          <form method="post" action="{% url 'moderation:verification_decide' r.pk %}" class="inline-form">{% csrf_token %}
+            <input name="note" aria-label="Decision note" placeholder="Note (optional)" maxlength="255">
+            <button name="action" value="approve" class="btn btn-primary btn-sm">Approve</button>
+            <button name="action" value="needs_info" class="btn btn-ghost btn-sm">Needs info</button>
+            <button name="action" value="reject" class="btn btn-ghost btn-sm">Reject</button>
+          </form>
+        </td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="muted">No students are waiting.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
