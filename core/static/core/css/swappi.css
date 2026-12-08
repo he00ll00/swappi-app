@@ -229,15 +229,11 @@ svg {
 
 /* ---------- Form fields ---------- */
 .field {
-  margin-bottom: 16px;
   text-align: left;
 }
 
 .field label {
   display: block;
-  font-size: 12px;
-  font-weight: 600;
-  margin-bottom: 6px;
 }
 
 input,
@@ -427,7 +423,6 @@ textarea {
 
 .search {
   flex: 1;
-  max-width: 520px;
   position: relative;
   display: block;
 }
@@ -512,23 +507,15 @@ textarea {
   color: var(--red);
 }
 
-.content {
-  padding: 24px 32px 48px;
-  max-width: 1240px;
-}
-
 
 /* ---------- Discover ---------- */
 .swap-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 32px;
   padding: 24px 32px;
   margin-bottom: 40px;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
 }
 
 .swap-hero h1 {
@@ -540,7 +527,6 @@ textarea {
 
 .swap-hero p {
   margin-top: 8px;
-  color: var(--text-2);
 }
 
 .swap-hero .btn {
@@ -549,9 +535,7 @@ textarea {
 
 .swap-pair {
   display: grid;
-  grid-template-columns: 148px 32px 148px;
   align-items: center;
-  gap: 12px;
 }
 
 .swap-side {
@@ -570,7 +554,6 @@ textarea {
 }
 
 .swap-side small {
-  color: var(--muted);
   font-size: 12px;
 }
 
@@ -578,7 +561,6 @@ textarea {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 4/5;
   border-radius: 8px;
   overflow: hidden;
   background: var(--raised);
@@ -736,11 +718,6 @@ a.swap-photo.blank {
   margin-top: 4px;
 }
 
-.empty {
-  text-align: center;
-  padding: 60px 0;
-}
-
 
 /* ---------- Modal (item details + offer) ---------- */
 .modal {
@@ -891,15 +868,6 @@ a.swap-photo.blank {
   font-weight: 500;
 }
 
-.avatar {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background: #fff;
-  display: grid;
-  place-items: center;
-  border: 1px solid var(--line);
-}
 
 .avatar svg {
   width: 15px;
@@ -1085,16 +1053,7 @@ a.swap-photo.blank {
 
 
 /* ---------- Create listing ---------- */
-.create-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  margin-bottom: 20px;
-}
 
-.h-lg {
-  font-size: 28px;
-}
 
 .fields > .btn {
   margin-top: 12px;
@@ -1106,15 +1065,11 @@ a.swap-photo.blank {
 
 .create {
   display: grid;
-  grid-template-columns: 320px minmax(0, 640px);
   gap: 20px;
-  align-items: start;
 }
 
 .card {
   background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
   padding: 24px;
 }
 
@@ -1233,7 +1188,6 @@ a.swap-photo.blank {
 /* ---------- Responsive: tablet (<= 900px) ---------- */
 @media (max-width: 900px) {
   .swap-hero {
-    grid-template-columns: 1fr;
     gap: 24px;
     padding: 20px;
   }
@@ -1242,9 +1196,6 @@ a.swap-photo.blank {
     font-size: 28px;
   }
 
-  .swap-pair {
-    grid-template-columns: minmax(0, 148px) 32px minmax(0, 148px);
-  }
 
   .main {
     margin-left: 0;
@@ -1277,13 +1228,6 @@ a.swap-photo.blank {
     padding: 12px 16px;
   }
 
-  .content {
-    padding: 18px 16px 40px;
-  }
-
-  .create {
-    grid-template-columns: 1fr;
-  }
 
 }
 
@@ -1451,7 +1395,6 @@ a.swap-photo.blank {
 /* ---------- Offers, matches & reporting (front-end demo) ---------- */
 .tabs {
   max-width: 320px;
-  margin-bottom: 18px;
 }
 
 .tabs .count:not(:empty) {
@@ -1468,11 +1411,6 @@ a.swap-photo.blank {
   gap: 12px;
 }
 
-.match-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
-  gap: 12px;
-}
 
 .match-list .trade-card {
   grid-column: 1 / -1;
@@ -1480,11 +1418,7 @@ a.swap-photo.blank {
 
 .offer-card {
   display: flex;
-  gap: 14px;
-  padding: 14px;
   background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
 }
 
 .thumb.mini {
@@ -1518,8 +1452,6 @@ a.swap-photo.blank {
 .offer-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 10px;
 }
 
 .offer-actions .btn {
@@ -1554,7 +1486,6 @@ a.swap-photo.blank {
 
 .rate {
   display: flex;
-  align-items: center;
   gap: 10px;
 }
 
@@ -1573,13 +1504,6 @@ a.swap-photo.blank {
   color: #f2a900;
 }
 
-.match-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 16px;
-}
 
 .match-picker {
   display: flex;
@@ -1621,10 +1545,6 @@ a.swap-photo.blank {
 }
 
 @media (max-width: 640px) {
-  .offer-card {
-    padding: 12px;
-    gap: 10px;
-  }
 
   .thumb.mini {
     width: 64px;
@@ -1802,8 +1722,6 @@ a.swap-photo.blank {
 @media (max-width: 640px) {
   .match-head {
     flex-direction: column;
-    align-items: stretch;
-    gap: 10px;
   }
 
   .match-picker select {
@@ -1817,27 +1735,16 @@ a.swap-photo.blank {
   display: flex;
   align-items: baseline;
   gap: 10px;
-  margin-bottom: 16px;
 }
 
-.saved-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
-  gap: 14px;
-}
 
 .saved-card {
   display: flex;
-  gap: 14px;
-  padding: 12px;
   background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 14px;
 }
 
 .saved-card .thumb {
   flex: none;
-  width: 120px;
   aspect-ratio: 3/4;
 }
 
@@ -1917,13 +1824,9 @@ a.swap-photo.blank {
 /* ---------- Page widths: wide for the item grid, narrower for sparse pages ---------- */
 .content {
   width: 100%;
-  max-width: 1080px;
   margin-inline: auto;
 }
 
-.content:has(.swap-hero) {
-  max-width: 1440px;
-}
 
 /* Hero: the two photos take up the room next to the headline */
 .swap-hero {
@@ -2066,9 +1969,6 @@ a.swap-photo.blank {
 }
 
 /* ---------- Offer review: the item and the person ---------- */
-#offerList {
-  grid-template-columns: 1fr;
-}
 
 .deal {
   display: grid;
@@ -2147,8 +2047,6 @@ a.swap-photo.blank {
   align-items: start;
   padding: 24px;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
 }
 
 .gallery,
@@ -2242,9 +2140,6 @@ a.swap-photo.blank {
   gap: 12px;
 }
 
-.product-info h1 {
-  font-size: 28px;
-}
 
 .product-info .m-price,
 .product-info .offer {
@@ -2275,8 +2170,6 @@ a.swap-photo.blank {
   margin-top: 16px;
   padding: 24px;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
   overflow-wrap: anywhere;
 }
 
@@ -2325,9 +2218,6 @@ a.swap-photo.blank {
   flex-wrap: wrap;
 }
 
-.review-text {
-  flex: 1 1 100%;
-}
 
 @media (max-width: 900px) {
   .product,
@@ -2386,8 +2276,6 @@ a.swap-photo.blank {
   height: calc(100vh - 136px);
   min-height: 460px;
   background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -2780,7 +2668,6 @@ a.swap-photo.blank {
   flex-direction: column;
   align-items: flex-start;
   gap: 16px;
-  max-width: 640px;
 }
 
 .settings .field,
@@ -2937,8 +2824,6 @@ a.swap-photo.blank {
   width: 100%;
   padding: 24px;
   background: #fff;
-  border: 1px solid var(--line);
-  border-radius: 16px;
 }
 
 .signup-card input:not([type="checkbox"]):not([type="file"]) {

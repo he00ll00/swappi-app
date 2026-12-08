@@ -10,7 +10,7 @@ def record(actor, action, target="", detail="", category=None, request=None):
         category = AuditLog.Category.STAFF if signed_in and signed_in.is_staff else AuditLog.Category.STUDENT
     AuditLog.objects.create(
         actor=signed_in, actor_email=signed_in.email if signed_in else "", category=category,
-        action=action[:60], target=str(target)[:150], detail=str(detail)[:255],
+        action=action[:60], target=str(target or "")[:150], detail=str(detail or "")[:255],
         ip=request.META.get("REMOTE_ADDR") or None if request else None)
 
 
