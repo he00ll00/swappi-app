@@ -9,6 +9,8 @@
     <p class="nav-label">Marketplace</p>
     <a class="nav-link {% if active == 'discover' %}active{% endif %}" href="{% url 'discover' %}">
       <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Discover</a>
+    <a class="nav-link {% if active == 'following' %}active{% endif %}" href="{% url 'following' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 7 0 0 1 14 0v2m0-12 2 2 4-5"/></svg>Following</a>
     <a class="nav-link {% if active == 'saved' %}active{% endif %}" href="{% url 'saved' %}">
       <svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>Saved items<span class="badge" data-badge="saved" hidden></span></a>
     <a class="nav-link {% if active == 'matches' %}active{% endif %}" href="{% url 'matches' %}">
@@ -22,9 +24,6 @@
     <a class="nav-link {% if active == 'offers' %}active{% endif %}" href="{% url 'offers' %}">
       <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Offers &amp; meetups<span class="badge hot" data-badge="offers" hidden></span></a>
 
-    <a class="nav-link {% if active == 'settings' %}active{% endif %}" href="{% url 'settings' %}">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9L7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1L7 17M17 7l2.1-2.1"/></svg>Settings</a>
-
     <p class="nav-label">Categories</p>
     {% for category in categories %}<a class="nav-link sub" href="{% url 'discover' %}?cat={{ category.name|urlencode }}">{{ category.name }}</a>{% endfor %}
   </nav>
@@ -32,12 +31,12 @@
 {% block topbar_tools %}
 <label class="search">
       <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <input id="search" type="search" placeholder="Search" aria-label="Search listings" autocomplete="off">
+      <input id="search" type="search" placeholder="Search products and shops" aria-label="Search products and shops" maxlength="150" autocomplete="off">
     </label>
 {% endblock %}
 {% block profile_links %}
 <a class="profile-logout" href="{% url 'my_shop' %}">My profile</a>
-<a class="profile-logout" href="{% url 'settings' %}">Settings</a>
+
 {% endblock %}
 {% block brand_target %}{% url 'discover' %}{% endblock %}
 {% block role_label %}
@@ -45,5 +44,21 @@
 {% endblock %}
 {% block logout_target %}{% url 'logout' %}{% endblock %}
 {% block notifications %}
-<a class="icon-btn" href="{% url 'notifications' %}" aria-label="Notifications{% if alerts %}, {{ alerts }} unread{% endif %}"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>{% if alerts %}<span class="bell-count" aria-hidden="true">{{ alerts }}</span>{% endif %}</a>
+<div class="notice-menu">
+<button type="button" class="icon-btn" id="noticeBtn" aria-controls="noticePanel" aria-expanded="false" aria-label="Notifications{% if alerts %}, {{ alerts }} unread{% endif %}"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg>{% if alerts %}<span class="bell-count" aria-hidden="true">{{ alerts }}</span>{% endif %}</button>
+<section class="profile-dropdown notice-panel" id="noticePanel" aria-label="Recent notifications" hidden>
+  <h2>Notifications</h2>
+  <div class="notice-items">
+    {% for notice in recent_notices %}
+    <article class="notice-preview{% if not notice.is_read %} is-new{% endif %}">
+      <strong>{{ notice.title }}</strong>
+      {% if notice.body %}<p>{{ notice.body|truncatechars:105 }}</p>{% endif %}
+      {% if notice.url %}<a class="link small" href="{{ notice.url }}">View details</a>{% endif %}
+      <time datetime="{{ notice.created_at|date:'c' }}">{{ notice.created_at|timesince }} ago</time>
+    </article>
+    {% empty %}<p class="muted">No notifications yet.</p>{% endfor %}
+  </div>
+  <a class="btn btn-ghost btn-block" href="{% url 'notifications' %}">View all notifications</a>
+</section>
+</div>
 {% endblock %}

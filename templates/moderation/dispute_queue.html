@@ -15,6 +15,13 @@
         <td>
           <form method="post" action="{% url 'moderation:dispute_decide' d.pk %}" class="inline-form">{% csrf_token %}
             <input name="note" aria-label="Resolution note" placeholder="Resolution note" maxlength="255">
+            {% if d.meetup.offer.status == "accepted" %}
+            <button name="action" value="cancel" class="btn btn-ghost btn-sm">Cancel and release items</button>
+            {% if d.reason == "missed_meetup" %}<button name="action" value="no_show" class="btn btn-ghost btn-sm">Confirm no-show by {% if d.raised_by == d.meetup.offer.buyer %}{{ d.meetup.offer.listing.seller }}{% else %}{{ d.meetup.offer.buyer }}{% endif %} and cancel</button>{% endif %}
+            {% elif d.meetup.offer.status == "completed" %}
+            <button name="action" value="finalize" class="btn btn-ghost btn-sm">Verify completed trade</button>
+            <button name="action" value="restore" class="btn btn-ghost btn-sm">Reverse trade and relist returned items</button>
+            {% endif %}
             <button name="action" value="resolve" class="btn btn-primary btn-sm">Resolve</button>
             <button name="action" value="dismiss" class="btn btn-ghost btn-sm">Dismiss</button>
           </form>

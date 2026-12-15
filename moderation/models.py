@@ -21,6 +21,8 @@ class Report(models.Model):
         RESOLVED = "resolved", "Resolved"
         DISMISSED = "dismissed", "Dismissed"
 
+    review = models.ForeignKey("offers.Rating", null=True, blank=True, on_delete=models.SET_NULL)
+    conversation = models.ForeignKey("offers.Offer", null=True, blank=True, on_delete=models.SET_NULL)
     reporter = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reports_made")
     listing = models.ForeignKey(Listing, null=True, blank=True, on_delete=models.SET_NULL, related_name="reports")
     reported_user = models.ForeignKey(

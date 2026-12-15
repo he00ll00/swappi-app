@@ -36,6 +36,7 @@ class Listing(models.Model):
         BOTH = "both", "Sale or trade"
 
     class Status(models.TextChoices):
+        EXPIRED = "expired", "Expired"
         DRAFT = "draft", "Draft"
         ACTIVE = "active", "Active"
         RESERVED = "reserved", "Reserved"

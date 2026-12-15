@@ -1,7 +1,7 @@
 {% extends "moderation/base_staff.html" %}
-{% block title %}Reported listings{% endblock %}
+{% block title %}Reports{% endblock %}
 {% block staff %}
-<h1>Reported listings</h1>
+<h1>Reports</h1>
 <div class="row-card">
   <strong>Review queue</strong>
   <table class="table">
@@ -9,12 +9,16 @@
     <tbody>
     {% for r in queue %}
       <tr>
-        <td><strong>{% if r.listing %}{{ r.listing.title }}{% else %}{{ r.reported_user.display_name }}{% endif %}</strong>{% if r.listing and r.reported_user %}<br><small class="muted">Sold by {{ r.reported_user.get_full_name|default:r.reported_user.display_name }}</small>{% endif %}<br><small class="muted">Reported by {{ r.reporter.display_name }} · {{ r.created_at|date:"M d" }}</small>{% if r.details %}<br><small>{{ r.details }}</small>{% endif %}</td>
+        <td><strong>{% if r.listing %}{{ r.listing.title }}{% else %}{{ r.reported_user.display_name }}{% endif %}</strong>{% if r.listing and r.reported_user %}<br><small class="muted">Sold by {{ r.reported_user.get_full_name|default:r.reported_user.display_name }}</small>{% endif %}<br><small class="muted">Reported by {{ r.reporter.display_name }} · {{ r.created_at|date:"M d" }}</small>{% if r.details %}<br><small>{{ r.details }}</small>{% endif %}
+        {% if r.review %}<p>{{ r.review.comment }}</p>{% if r.review.photo %}<a class="link" target="_blank" rel="noopener" href="{{ r.review.photo.url }}">Review photo</a>{% endif %}{% endif %}
+        {% if r.conversation %}<details><summary>Reported chat</summary>{% for msg in r.conversation.messages.all %}<p><strong>{{ msg.sender }}</strong> {{ msg.body }}</p>{% endfor %}<a class="link" href="{% url 'moderation:students' %}?q={{ r.reported_user.email|urlencode }}">Review account</a></details>{% endif %}</td>
         <td>{{ r.get_reason_display }}</td>
         <td>{{ r.get_status_display }}</td>
         <td>
           <form method="post" action="{% url 'moderation:report_decide' r.pk %}" class="inline-form">{% csrf_token %}
             <input name="note" aria-label="Decision note" placeholder="Note (optional)" maxlength="255">
+            {% if r.review %}<button name="action" value="hide_review" class="btn btn-primary btn-sm">Hide review</button>{% endif %}
+            {% if r.conversation %}<button name="action" value="resolve" class="btn btn-primary btn-sm">Resolve report</button>{% endif %}
             {% if r.listing %}<button name="action" value="remove_listing" class="btn btn-primary btn-sm">Remove listing</button>{% endif %}
             <button name="action" value="reviewing" class="btn btn-ghost btn-sm">Mark reviewing</button>
             <button name="action" value="dismiss" class="btn btn-ghost btn-sm">Dismiss</button>

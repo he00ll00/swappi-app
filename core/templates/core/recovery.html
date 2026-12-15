@@ -1,0 +1,12 @@
+{% extends "core/login.html" %}
+{% block title %}{{ heading }}{% endblock %}
+{% block heading %}{{ heading }}{% endblock %}
+{% block intro %}{{ detail }}{% endblock %}
+{% block auth_form %}
+{% if form %}<form method="post">{% csrf_token %}
+{% for field in form %}<div class="field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+{{ form.non_field_errors }}<button class="btn btn-primary btn-block">{{ button }}</button></form>
+{% elif validlink == False %}<p>This reset link has expired or has already been used.</p><a href="{% url 'reset_password' %}">Request a new link</a>{% endif %}
+{% endblock %}
+{% block signup %}<p class="auth-alt"><a href="{% url 'login' %}">Return to login</a></p>{% endblock %}
+{% block scripts %}{% endblock %}

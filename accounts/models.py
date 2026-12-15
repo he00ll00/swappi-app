@@ -25,6 +25,19 @@ class User(AbstractUser):
         max_length=20, choices=Verification.choices, default=Verification.UNVERIFIED
     )
 
+    renewal_due = models.DateField(null=True, blank=True)
+    restricted_until = models.DateTimeField(null=True, blank=True)
+    banned = models.BooleanField(default=False)
+    restriction_note = models.CharField(max_length=255, blank=True)
+    appeal = models.CharField(max_length=500, blank=True)
+    no_shows = models.PositiveIntegerField(default=0)
+    blocked = models.ManyToManyField("self", symmetrical=False, blank=True, related_name="blocked_by")
+
+    @property
+    def restricted(self):
+        return self.banned or bool(self.restricted_until and self.restricted_until > timezone.now())
+
+    email_confirmed = models.BooleanField(default=False, editable=False)
     last_seen = models.DateTimeField(null=True, blank=True, editable=False)
 
     USERNAME_FIELD = "email"
@@ -46,8 +59,12 @@ class User(AbstractUser):
 
     @property
     def initial(self):
-        """Default profile picture: first letter of the email address."""
-        return (self.email or self.username)[:1].upper()
+        """Use the first available letter from the name, then the username."""
+        for name in (self.first_name, self.last_name, self.username):
+            for letter in name:
+                if letter.isalpha():
+                    return letter.upper()[:1]
+        return "?"
 
     @property
     def avatar_url(self):
@@ -81,7 +98,7 @@ class User(AbstractUser):
     def rating_summary(self):
         """One vote per student (their latest), so repeat trades between friends cannot pad a score."""
         latest = {}
-        for rater, stars in self.ratings_received.order_by("created_at", "pk").values_list("rater_id", "stars"):
+        for rater, stars in self.ratings_received.public().order_by("created_at", "pk").values_list("rater_id", "stars"):
             latest[rater] = stars
         return {"avg": round(sum(latest.values()) / len(latest), 1) if latest else 0, "count": len(latest)}
 
@@ -136,3 +153,14 @@ class VerificationRequest(models.Model):
         if self.status == self.Status.PENDING:
             return "Enrollment review pending"
         return self.admin_note or self.get_status_display()
+
+
+class Follow(models.Model):
+    follower = models.ForeignKey(User, on_delete=models.CASCADE, related_name="following_links")
+    shop = models.ForeignKey(User, on_delete=models.CASCADE, related_name="follower_links")
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=["follower", "shop"], name="unique_shop_follow"),
+            models.CheckConstraint(condition=~Q(follower=models.F("shop")), name="no_self_follow"),
+        ]

@@ -1,0 +1,28 @@
+{% for person in page %}
+<article class="shop-result">
+  <a href="{% url 'student_shop' person.pk %}">
+    {% include "core/avatar.html" with size="lg" %}
+    <div>
+      <strong>{{ person.display_name }}</strong>
+      <div class="shop-summary small muted">
+        {% with score=person.rating_summary %}
+        <span class="shop-rating" aria-label="{{ score.avg|default:0 }} out of 5, {{ score.count }} ratings">
+          <span aria-hidden="true" style="--score: {{ score.avg|default:0|floatformat:'1u' }}">&#9733;&#9733;&#9733;&#9733;&#9733;</span> ({{ score.count }})
+        </span>
+        {% endwith %}
+        <span>{{ person.active_count }} active listing{{ person.active_count|pluralize }}</span>
+      </div>
+    </div>
+  </a>
+  {% if person != user %}{% include "core/follow_button.html" with followed=person.followed %}{% endif %}
+</article>
+{% empty %}
+<div class="empty"><strong>No shops found</strong><p class="muted small">{% if connections %}No connections yet.{% else %}Try a student's first or last name.{% endif %}</p></div>
+{% endfor %}
+{% if page.has_other_pages and not connections %}
+<nav class="pager" aria-label="Shop results">
+  {% if page.has_previous %}<button class="link" data-page="{{ page.previous_page_number }}">Previous</button>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<button class="link" data-page="{{ page.next_page_number }}">Next</button>{% endif %}
+</nav>
+{% endif %}

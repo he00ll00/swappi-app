@@ -31,6 +31,9 @@
         <span class="presence {% if thread.trust.online %}on{% endif %}" id="chatPresence">{{ thread.trust.presence }}</span>
         <small>{% if thread.trust.verified %}Verified WMSU student{% else %}Not verified yet{% endif %}, {% if thread.trust.ratings %}★ {{ thread.trust.rating }} from {{ thread.trust.ratings }}{% else %}no ratings yet{% endif %}, {{ thread.trust.exchanges }} completed</small>
       </div>
+      <details><summary class="link">Safety</summary><form method="post" action="{% url 'safety' thread.offer.pk %}">{% csrf_token %}
+      {% if thread.blocked_by_me %}<button class="link" name="action" value="unblock">Unblock</button>{% else %}<button class="link" name="action" value="block">Block student</button>{% endif %}
+      <button class="link" name="action" value="report">Report chat to staff</button></form></details>
     </header>
 
     <div class="chat-offer">
@@ -61,7 +64,7 @@
       <input id="chatInput" maxlength="1000" autocomplete="off" placeholder="Write a message" aria-label="Message">
       <button class="btn btn-primary" type="submit">Send</button>
     </form>
-    {% else %}<p class="chat-closed">{% if thread.offer.status == "completed" %}Trade completed. This chat is archived. <a class="link" href="{% url 'offers' %}">Leave or update your review</a>{% else %}This offer is closed, so the chat is archived.{% endif %}</p>{% endif %}
+    {% else %}<p class="chat-closed">{% if thread.blocked %}Messaging is blocked.{% elif thread.offer.status == "completed" %}Trade completed. This chat is archived. <a class="link" href="{% url 'offers' %}">View trade reviews</a>{% else %}This offer is closed, so the chat is archived.{% endif %}</p>{% endif %}
     {{ thread.messages|json_script:"chat-messages" }}
   {% else %}
     <p class="muted chat-none">Pick a conversation to read it.</p>

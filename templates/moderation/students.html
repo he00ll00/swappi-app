@@ -1,0 +1,22 @@
+{% extends "moderation/base_staff.html" %}
+{% block title %}Students and appeals{% endblock %}
+{% block staff %}
+<h1>Students &amp; appeals</h1>
+<form class="inline-form"><input name="q" value="{{ q }}" placeholder="Name or email" aria-label="Find student"><button class="btn btn-ghost">Search</button></form>
+{% for student in page %}
+<details class="row-card">
+<summary><strong>{{ student.get_full_name }}</strong> &middot; {{ student.email }} &middot; {% if not student.is_active %}Inactive{% elif student.banned %}Restricted{% elif student.restricted %}Suspended until {{ student.restricted_until|date:"M j" }}{% else %}{{ student.get_verification_status_display }}{% endif %}{% if student.appeal %} &middot; Appeal pending{% endif %}</summary>
+<p>Confirmed no-shows: {{ student.no_shows }} &middot; COR renewal: {{ student.renewal_due|default:"Not scheduled" }}</p>
+{% if student.appeal %}<p>Appeal: {{ student.appeal }}</p>{% endif %}
+<p>{{ student.restriction_note }}</p>
+<form method="post" class="inline-form">{% csrf_token %}<input type="hidden" name="student" value="{{ student.pk }}">
+<select name="action" required aria-label="Decision"><option value="">Choose decision</option>
+{% if not student.banned %}<option value="suspend">Suspend for {{ days }} days</option>{% endif %}
+<option value="ban">Restrict indefinitely</option><option value="restore">Restore access</option>
+{% if student.is_verified %}<option value="renew">Require new COR</option>{% endif %}
+{% if student.appeal %}<option value="deny">Deny appeal</option>{% endif %}</select>
+<input name="note" placeholder="Reason" required maxlength="255"><button class="btn btn-primary">Apply decision</button></form>
+<small>Restricting access or requiring a new COR cancels outstanding offers and meetups.</small>
+</details>{% empty %}No students found.{% endfor %}
+{% include "core/pager.html" %}
+{% endblock %}

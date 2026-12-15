@@ -13,8 +13,8 @@ from accounts.models import User
 from listings.models import Category, Listing, ListingPhoto
 
 STUDENTS = {
-    "sam": ("sam.demo@wmsu.edu.ph", "Sam", "Demo"),
-    "jo": ("jo.demo@wmsu.edu.ph", "Jo", "Demo"),
+    "sam": ("ty202400001@wmsu.example", "Sam", "Demo"),
+    "jo": ("hz202400002@wmsu.example", "Jo", "Demo"),
 }
 
 # seller, title, photo, category, price, type, condition, swap for, size, colour, description
@@ -65,6 +65,13 @@ class Command(BaseCommand):
         people, created = {}, []
         for key, (email, first, last) in STUDENTS.items():
             person = User.objects.filter(email=email).first()
+            if person and person.username != key + "-demo":
+                raise CommandError("Demo email already belongs to another account.")
+            if not person:
+                person = User.objects.filter(username=key + "-demo", email=key + ".demo@wmsu.edu.ph").first()
+                if person:
+                    person.email = email
+                    person.save(update_fields=["email"])
             if not person:
                 person = User.objects.create_user(
                     username=key + "-demo", email=email, password=password, first_name=first, last_name=last,

@@ -1,0 +1,9 @@
+{% extends "core/signup_base.html" %}
+{% block title %}Confirm email{% endblock %}
+{% block heading %}Confirm your email{% endblock %}
+{% block card %}
+{% if valid %}<p>Confirm {{ user.email }} to continue your registration.</p>
+<form method="post">{% csrf_token %}<button class="btn btn-primary btn-block">Confirm email</button></form>
+{% else %}<p>This link has expired, was already used, or belongs to another account.</p>
+<a href="{% url 'verify_email' %}">Return to registration</a>{% endif %}
+{% endblock %}

@@ -8,9 +8,10 @@
   </div>
 </div>
 
+{% for item in expired %}<form method="post" action="{% url 'renew' item.pk %}" class="offer-card">{% csrf_token %}<span>{{ item.title }} &middot; Expired</span><button class="link">Renew listing</button></form>{% endfor %}
 <div class="offer-list" id="myList"></div>
 <div class="empty" id="myEmpty" hidden>
-  <p><strong>You have not listed anything yet.</strong></p>
+  <p><strong>No active listings right now.</strong></p>
   <p class="muted small">Post a pre-owned item to start selling or swapping.</p>
 </div>
 {% endblock %}

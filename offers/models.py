@@ -18,6 +18,7 @@ class Offer(models.Model):
         COUNTERED = "countered", "Countered"
         ACCEPTED = "accepted", "Accepted"
         DECLINED = "declined", "Declined"
+        TRADED_ELSEWHERE = "traded", "Traded elsewhere"
         WITHDRAWN = "withdrawn", "Withdrawn"
         COMPLETED = "completed", "Completed"
         CANCELLED = "cancelled", "Cancelled"
@@ -40,6 +41,16 @@ class Offer(models.Model):
     counter_message = models.CharField(max_length=300, blank=True)
     created_at = models.DateTimeField(default=timezone.now)
     updated_at = models.DateTimeField(auto_now=True)
+    buyer_reconfirm = models.BooleanField(default=False)
+    seller_reconfirm = models.BooleanField(default=False)
+    closure_reason = models.CharField(max_length=255, blank=True)
+
+    @property
+    def held(self):
+        return self.status in self.OPEN_STATUSES and (
+            self.listing.status != "active" or bool(self.offered_listing_id and self.offered_listing.status != "active")
+        )
+
     responded_at = models.DateTimeField(null=True, blank=True)
 
     class Meta:
@@ -87,6 +98,18 @@ class Meetup(models.Model):
 
     offer = models.OneToOneField(Offer, on_delete=models.CASCADE, related_name="meetup")
     location = models.CharField(max_length=60, choices=Listing.MEETUP_SPOTS, default="WMSU Main Gate")
+    class Evidence(models.TextChoices):
+        PENDING = "pending", "Pending review"
+        VERIFIED = "verified", "Verified"
+        FLAGGED = "flagged", "Flagged"
+        RETRY = "retry", "Resubmission"
+
+    evidence = models.CharField(max_length=12, choices=Evidence.choices, default=Evidence.PENDING)
+    review_note = models.CharField(max_length=255, blank=True)
+    completed_at = models.DateTimeField(null=True, blank=True)
+    proposed_time = models.DateTimeField(null=True, blank=True)
+    proposed_spot = models.CharField(max_length=60, blank=True)
+    reminder_sent = models.BooleanField(default=False)
     scheduled_at = models.DateTimeField(null=True, blank=True)
     notes = models.CharField(max_length=200, blank=True)
     proposed_by = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="+")
@@ -114,15 +137,34 @@ class Meetup(models.Model):
 
     @property
     def is_today(self):
-        return timezone.localdate(self.scheduled_at) == timezone.localdate()
+        return bool(self.scheduled_at) and timezone.localdate(self.scheduled_at) == timezone.localdate()
+
+
+class RatingQuerySet(models.QuerySet):
+    def public(self):
+        from datetime import timedelta
+        from django.db.models import Exists, OuterRef, Q
+        other = self.model.objects.filter(meetup_id=OuterRef("meetup_id")).exclude(rater_id=OuterRef("rater_id"))
+        cutoff = timezone.now() - timedelta(days=settings.REVIEW_DAYS)
+        return self.filter(hidden=False, meetup__offer__status="completed").exclude(
+            meetup__evidence="flagged"
+        ).filter(Exists(other) | Q(meetup__completed_at__lte=cutoff) |
+                 Q(meetup__completed_at__isnull=True, meetup__offer__updated_at__lte=cutoff))
 
 
 class Rating(models.Model):
     meetup = models.ForeignKey(Meetup, on_delete=models.CASCADE, related_name="ratings")
+    objects = RatingQuerySet.as_manager()
+    hidden = models.BooleanField(default=False)
     rater = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="ratings_given")
     ratee = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="ratings_received")
     stars = models.PositiveSmallIntegerField(validators=[MinValueValidator(1), MaxValueValidator(5)])
     comment = models.CharField(max_length=300, blank=True)
+    photo = models.ImageField(upload_to="reviews/", blank=True)
+
+    @property
+    def photo_url(self):
+        return self.photo.url if self.photo else ""
     created_at = models.DateTimeField(default=timezone.now)
 
     class Meta:

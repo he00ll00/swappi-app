@@ -8,3 +8,11 @@ media/
 .env.*
 !.env.example
 staticfiles/
+
+# Local presentation data and private transfer keys
+*.key
+.demo-data/
+.demo-stage-*/
+.demo-env/
+wheels/
+*.sqlite3*

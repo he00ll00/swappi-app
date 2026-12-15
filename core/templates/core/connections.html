@@ -1,0 +1,5 @@
+{% extends "core/app_base.html" %}
+{% block title %}{{ group|capfirst }}{% endblock %}
+{% block content %}<h1>{{ group|capfirst }}</h1><a class="link" href="{% url 'student_shop' person.pk %}">{{ person.display_name }}'s shop</a>
+{% include "core/shop_results.html" with connections=True %}
+{% include "core/pager.html" %}{% endblock %}

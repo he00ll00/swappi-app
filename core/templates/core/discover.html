@@ -5,32 +5,53 @@
   <div>
     <h1>Swap it with another WMSU student</h1>
     <p>Meet up on campus. No online payments.</p>
-    <a class="btn btn-primary" id="swapCta" href="{% url 'matches' %}">See trade matches</a>
+    <a class="btn btn-primary" id="swapCta" href="{% url 'matches' %}">View all matches</a>
   </div>
-  <div class="swap-pair">
-    <div class="swap-side" id="swapGive"></div>
-    <svg class="swap-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 3l4 4-4 4M3 7h18M7 21l-4-4 4-4M21 17H3"/></svg>
-    <div class="swap-side" id="swapGet"></div>
+  <div class="hero-picks">
+    <div class="swap-pair browse"></div>
+    <div class="hero-controls" hidden>
+      <button type="button" id="prevPick" aria-label="Previous recommendation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <button type="button" id="nextPick" aria-label="Next recommendation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
   </div>
 </section>
 
 <div class="browse" id="browse">
   <div class="browse-main">
-    <div class="section-head">
-      <div><h2 id="gridTitle">Latest listings</h2><p class="muted small" id="gridSub">On campus now</p></div>
-      <button class="link" id="seeAll">See all</button>
+    <div class="search-switch" id="searchSwitch" role="group" aria-label="Search results" hidden>
+      <button type="button" id="productsTab" aria-pressed="true" aria-controls="productResults">Products <span></span></button>
+      <button type="button" id="shopsTab" aria-pressed="false" aria-controls="shopResults">Shops <span></span></button>
     </div>
-    <div class="sort-bar" id="sortBar" role="group" aria-label="Sort by" hidden>
-      <span>Sort by</span>
-      <button type="button" class="on" data-sort="new">Newest</button>
-      <button type="button" data-sort="low">Price: low to high</button>
-      <button type="button" data-sort="high">Price: high to low</button>
-      <button type="button" data-sort="rating">Top rated</button>
+    <section id="shopResults" data-url="{% url 'search_shops' %}" aria-label="Matching shops" aria-live="polite" hidden></section>
+    <div id="productResults">
+    <div class="browse-head">
+      <div><h2 id="gridTitle">Latest listings</h2><p class="muted small" id="gridSub" aria-live="polite"></p></div>
+      <div class="browse-tools">
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="">All categories</option>
+          {% for c in categories %}<option>{{ c.name }}</option>{% endfor %}
+        </select>
+        <select id="spotFilter" aria-label="Filter by meetup spot"><option value="">All meetup spots</option></select>
+        <select id="sortListings" aria-label="Sort listings">
+          <option value="new">Newest</option>
+          <option value="relevant">Most relevant</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+          <option value="rating">Top rated</option>
+        </select>
+        <button class="link" id="resetBrowse" hidden>Clear filters</button>
+      </div>
     </div>
     <div class="grid" id="grid"></div>
+    <button class="btn btn-ghost" type="button" id="moreProducts" hidden>Show more products</button>
     <div class="empty" id="empty" hidden>
       <p><strong>No items found.</strong></p>
       <p class="muted small" id="emptyMsg">Try another search.</p>
+    </div>
     </div>
   </div>
 </div>

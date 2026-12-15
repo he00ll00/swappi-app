@@ -31,7 +31,7 @@
       </div>
       {% for error in form.password.errors %}<small class="error">{{ error }}</small>{% endfor %}
     </div>
-    {% block recovery %}<a href="#" class="forgot">Forgot password?</a>{% endblock %}
+    {% block recovery %}<a href="{% url 'reset_password' %}" class="forgot">Forgot password?</a>{% endblock %}
     <button class="btn btn-primary btn-block" type="submit">Log in</button>
   </form>{% endblock %}
   {% block signup %}<p class="auth-alt"><span>New to Swappi?</span> <a href="{% url 'register' %}">Create account</a></p>{% endblock %}

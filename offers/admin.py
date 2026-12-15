@@ -23,4 +23,7 @@ class MeetupAdmin(admin.ModelAdmin):
 
 @admin.register(Rating)
 class RatingAdmin(admin.ModelAdmin):
+    def has_change_permission(self, request, obj=None):
+        return False
+
     list_display = ("ratee", "rater", "stars", "created_at")

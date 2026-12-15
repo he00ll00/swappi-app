@@ -2,6 +2,7 @@
 {% block title %}Enrollment verification{% endblock %}
 {% block heading %}{% if can_submit %}Upload your COR{% elif user.verification_status == "rejected" %}Enrollment request declined{% else %}Awaiting staff review{% endif %}{% endblock %}
 {% block card %}
+  {% if user.renewal_due and can_submit %}<p>Renew your enrollment with a current COR to reopen your shop.</p>{% endif %}
   {% if latest.admin_note %}<div class="staff-note"><strong>Staff feedback</strong><p>{{ latest.admin_note }}</p></div>{% endif %}
   {% if can_submit %}
     <form method="post" enctype="multipart/form-data">

@@ -15,6 +15,7 @@
         <td>{% if r.enrollment_proof %}<a class="link" href="{% url 'moderation:verification_proof' r.pk %}" target="_blank" rel="noopener">View proof</a>{% endif %}</td>
         <td>
           <form method="post" action="{% url 'moderation:verification_decide' r.pk %}" class="inline-form">{% csrf_token %}
+            <label>Next semester starts <input type="date" name="renewal"></label>
             <input name="note" aria-label="Decision note" placeholder="Note (optional)" maxlength="255">
             <button name="action" value="approve" class="btn btn-primary btn-sm">Approve</button>
             <button name="action" value="needs_info" class="btn btn-ghost btn-sm">Needs info</button>

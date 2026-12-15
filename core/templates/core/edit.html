@@ -10,7 +10,7 @@
 <form class="create" method="post" enctype="multipart/form-data">
   {% csrf_token %}
   <section class="card">
-    <div class="card-head"><strong>Photos</strong><span class="muted small">Tick to remove</span></div>
+    <div class="card-head"><strong>Photos</strong></div>
     <div class="photo-grid">
       {% for p in listing.photos.all %}<label class="edit-photo"><img src="{{ p.image.url }}" alt="Photo {{ forloop.counter }}"><span><input type="checkbox" name="remove_photo" value="{{ p.pk }}"> Remove</span></label>{% endfor %}
     </div>
@@ -33,6 +33,7 @@
     <div class="field"><label for="price">Price in PHP (for sale)</label><input id="price" name="price" type="number" min="1" step="any" value="{{ form.price.value|default_if_none:'' }}">{{ form.price.errors }}</div>
     <div class="field"><label for="trade">Open to swapping for (for trade)</label><input id="trade" name="trade_for" maxlength="150" value="{{ form.trade_for.value|default_if_none:'' }}">{{ form.trade_for.errors }}</div>
     <div class="field"><label for="desc">Description</label><textarea id="desc" name="description" rows="3" maxlength="400">{{ form.description.value|default_if_none:'' }}</textarea></div>
+    <div class="field"><label for="id_meetup_spot">Preferred meetup spot</label>{{ form.meetup_spot }}{{ form.meetup_spot.errors }}</div>
     <button class="btn btn-primary btn-block" type="submit">Save changes</button>
   </section>
 </form>

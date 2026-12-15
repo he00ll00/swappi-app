@@ -17,6 +17,11 @@
 
   <div class="product-info">
     <h1>{{ listing.title }}</h1>
+    <a class="profile-id link" href="{% url 'student_shop' seller.pk %}">
+      {% include "core/avatar.html" with person=seller size="sm" %}
+      <span>{{ seller.display_name }}'s shop</span>
+      {% if seller.is_verified %}<span class="status completed">Verified student</span>{% endif %}
+    </a>
     <p>{% if listing.price != None and listing.is_for_sale %}<span class="m-price">₱{{ listing.price|floatformat:"-2g" }}</span>{% else %}<span class="m-price">Swap only</span>{% endif %}</p>
 
     <div class="condition-box {% if listing.condition == 'damaged' %}flawed{% endif %}">
@@ -26,6 +31,7 @@
     </div>
 
     <dl class="trust">
+      <div><dt>Availability</dt><dd>{% if listing.status == "active" %}Available{% else %}{{ listing.get_status_display }}{% endif %}</dd></div>
       <div><dt>Category</dt><dd>{{ listing.category }}</dd></div>
       {% if listing.size %}<div><dt>Size</dt><dd>{{ listing.size }}</dd></div>{% endif %}
       {% if listing.color %}<div><dt>Color</dt><dd>{{ listing.color }}</dd></div>{% endif %}
@@ -89,15 +95,15 @@
 
 <section class="product-block seller-block">
   <div>
-    <div class="profile-id">{% include "core/avatar.html" with person=seller size="lg" dot=True %}<div><h2>{{ seller.display_name }}</h2>{% include "core/presence.html" with person=seller %}</div></div>
+    <a class="profile-id" href="{% url 'student_shop' seller.pk %}">{% include "core/avatar.html" with person=seller size="lg" dot=True %}<div><h2>{{ seller.display_name }}</h2>{% include "core/presence.html" with person=seller %}</div></a>
     <p><span class="status {% if trust.verified %}completed{% else %}pending{% endif %}">{% if trust.verified %}Verified WMSU student{% else %}Not verified yet{% endif %}</span></p>
     {% if seller.bio %}<p class="small">{{ seller.bio }}</p>{% endif %}
     <p><a class="link" href="{% url 'student_shop' seller.pk %}">Visit shop</a></p>
   </div>
   <dl class="trust">
-    <div><dt>Rating</dt><dd>{% if trust.ratings %}★ {{ trust.rating }} from {{ trust.ratings }} student{{ trust.ratings|pluralize }}{% else %}No ratings yet{% endif %}</dd></div>
+    <div><dt>Rating</dt><dd>{% if trust.ratings %}<span class="shop-rating" aria-label="{{ trust.rating }} out of 5"><span style="--score: {{ trust.rating|floatformat:'1u' }}">&#9733;&#9733;&#9733;&#9733;&#9733;</span> ({{ trust.ratings }})</span>{% else %}No ratings yet{% endif %}</dd></div>
     <div><dt>Completed exchanges</dt><dd>{{ trust.exchanges }}</dd></div>
-    <div><dt>Different traders</dt><dd>{{ trust.partners }}</dd></div>
+    <div><dt>Followers</dt><dd>{{ trust.followers }}</dd></div>
     {% if trust.college %}<div><dt>College</dt><dd>{{ trust.college }}</dd></div>{% endif %}
     <div><dt>On Swappi since</dt><dd>{{ trust.joined }}</dd></div>
   </dl>
@@ -106,8 +112,13 @@
 <section class="product-block">
   <h2>Shop reviews</h2>
   {% for r in reviews %}<div class="review">
-    <p><b>{{ r.rater.display_name }}</b> <span class="review-stars" aria-label="{{ r.stars }} out of 5">★ {{ r.stars }}/5</span> <span class="muted small">{{ r.created_at|date:"M j, Y" }} for {{ r.meetup.offer.listing.title }}</span></p>
+    <p><b>{{ r.rater.display_name }}</b>
+      <span class="review-stars" role="img" aria-label="{{ r.stars }} out of 5">{% include "core/stars.html" with stars=r.stars %}</span>
+      <span class="muted small">{{ r.created_at|date:"M j, Y" }} for {{ r.meetup.offer.listing.title }}</span>
+    </p>
     {% if r.comment %}<p>{{ r.comment }}</p>{% endif %}
+    {% if r.photo %}<a href="{{ r.photo.url }}" target="_blank" rel="noopener"><img class="review-photo" src="{{ r.photo.url }}" alt="Review photo by {{ r.rater.display_name }}" loading="lazy"></a>{% endif %}
+    {% include "core/report_review.html" with review=r %}
   </div>{% empty %}<p class="muted">No reviews yet. They appear after a completed meetup.</p>{% endfor %}
 </section>
 

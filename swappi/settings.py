@@ -23,7 +23,16 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY') or get_random_secret_key()
+SECRET_KEY = os.environ.get('DJANGO_SECRET_KEY')
+if not SECRET_KEY:
+    key_file = BASE_DIR / ".env.django-key"
+    if not key_file.exists():
+        try:
+            with key_file.open("x", encoding="utf-8") as stream:
+                stream.write(get_random_secret_key())
+        except FileExistsError:
+            pass
+    SECRET_KEY = key_file.read_text(encoding="utf-8").strip()
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -55,6 +64,7 @@ MIDDLEWARE = [
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'accounts.presence.LastSeenMiddleware',
+    'core.trades.MaintenanceMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
@@ -135,6 +145,9 @@ MEDIA_ROOT = BASE_DIR / 'media'
 MEDIA_URL = '/media/'
 
 
+GMAIL_SENDER = "gmailsender4@gmail.com"
+DEFAULT_FROM_EMAIL = os.environ.get("SWAPPI_FROM_EMAIL", GMAIL_SENDER)
+
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
@@ -143,3 +156,32 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+smtp_host = os.environ.get("SWAPPI_SMTP_HOST", "smtp.gmail.com")
+smtp_user = os.environ.get("SWAPPI_SMTP_USER")
+smtp_password = os.environ.get("SWAPPI_SMTP_PASSWORD")
+if smtp_host == "smtp.gmail.com":
+    smtp_user = smtp_user or GMAIL_SENDER
+    password_file = BASE_DIR / ".env.gmail"
+    if not smtp_password and smtp_user == GMAIL_SENDER and password_file.is_file():
+        smtp_password = "".join(password_file.read_text(encoding="utf-8-sig").split())
+
+if smtp_password or smtp_host != "smtp.gmail.com":
+    MAILERS["default"] = {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {
+            "host": smtp_host,
+            "port": int(os.environ.get("SWAPPI_SMTP_PORT", "587")),
+            "username": smtp_user,
+            "password": smtp_password,
+            "use_tls": True,
+            "timeout": 10,
+        },
+    }
+
+# Configurable campus marketplace policy.
+REVIEW_DAYS = 14
+LISTING_IDLE_DAYS = 90
+ENROLLMENT_DAYS = 180
+NO_SHOW_LIMIT = 2
+SUSPENSION_DAYS = 7

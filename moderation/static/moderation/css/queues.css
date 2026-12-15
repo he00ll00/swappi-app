@@ -2,7 +2,8 @@
 .row-card {  border: 1px solid var(--line);  background: white; overflow-x: auto; }
 .table { width: 100%; min-width: 580px; margin-top: 12px; border-collapse: collapse; font-size: 14px; }
 .table th, .table td {  text-align: left; border-bottom: 1px solid var(--line);  }
-.table th { font-weight: 600; color: var(--muted); }
+.table th { font-weight: 600; }
+.table th, .row-card > strong { color: var(--red); }
 .inline-form { display: flex; flex-wrap: wrap; gap: 6px; }
 .inline-form input { width: 150px; border: 1px solid var(--line); border-radius: 8px; padding: 8px; }
 .inline-form .btn { padding: 7px 10px; font-size: 13px; }

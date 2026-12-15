@@ -5,11 +5,72 @@
 <p>{% include "core/presence.html" %}</p>
 <p class="muted">{% if person.is_verified %}Verified WMSU student{% else %}WMSU student{% endif %}{% if person.college %} · {{ person.college }}{% endif %}</p>
 {% if person.bio %}<p>{{ person.bio }}</p>{% endif %}
-<p>{% if rating.count %}★ {{ rating.avg }} from {{ rating.count }} student{{ rating.count|pluralize }}{% else %}No ratings yet{% endif %}</p></div></div>{% if person == user %}<a class="btn btn-ghost" href="{% url 'settings' %}">Edit profile</a>{% endif %}</header>
-<div class="shop-columns"><section class="shop-section"><h2>Active listings</h2><div class="grid">
-{% for item in stock %}<a class="card-item" href="{% url 'product' item.id %}"><div class="thumb">{{ item.category }}{% if item.photo %}<img src="{{ item.photo }}" alt="">{% endif %}</div><h3>{{ item.title }}</h3><p class="price">{% if item.price != None %}₱{{ item.price|floatformat:"-2g" }}{% else %}Swap only{% endif %}</p></a>{% empty %}<p class="muted">No active listings yet.</p>{% endfor %}</div></section>
-<div><section class="shop-section"><h2>Trading history</h2>
-{% for deal in history %}<article class="offer-card"><div><strong>{{ deal.listing.title }}</strong><p class="muted small">{{ deal.updated_at|date:"M j, Y" }} · {% if deal.offer_type == "swap" %}Swapped{% elif deal.buyer == person %}Bought{% else %}Sold{% endif %}</p></div></article>{% empty %}<p class="muted">No completed exchanges yet.</p>{% endfor %}</section>
-<section class="shop-section"><h2>Ratings received</h2>
-{% for review in reviews %}<article class="offer-card"><div><strong>{{ review.stars }} / 5</strong> · <a class="link" href="{% url 'student_shop' review.rater_id %}">{{ review.rater.display_name }}</a><p class="muted small">For {{ review.meetup.offer.listing.title }}</p><p>{{ review.comment }}</p></div></article>{% empty %}<p class="muted">Ratings appear after a completed exchange.</p>{% endfor %}</section></div></div>
+<p class="shop-counts small"><a href="{% url 'connections' person.pk 'followers' %}"><strong id="followerCount">{{ followers }}</strong> Followers</a> &middot; <a href="{% url 'connections' person.pk 'following' %}"><strong>{{ following }}</strong> Following</a></p>
+<div class="shop-stats">
+  <button class="shop-rating" id="ratingToggle" type="button" aria-controls="ratingFilters" aria-expanded="false"
+          aria-label="Filter reviews by rating, {{ rating.avg|default:0 }} out of 5, {{ rating.count }} rating{{ rating.count|pluralize }}">
+    <span aria-hidden="true" style="--score: {{ rating.avg|default:0|floatformat:'1u' }}">★★★★★</span>
+    ({{ rating.count }})
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </button>
+  <div class="rating-filters profile-dropdown" id="ratingFilters" role="group" aria-label="Filter reviews by rating" hidden>
+    <button type="button" data-rating="" aria-pressed="true">All ratings <span>{{ reviews|length }}</span></button>
+    {% for stars, count in star_counts.items %}
+    <button type="button" data-rating="{{ stars }}" aria-pressed="false">
+      {{ stars }} star{{ stars|pluralize }} {% include "core/stars.html" %}<span>{{ count }}</span>
+    </button>
+    {% endfor %}
+  </div>
+</div>
+</div></div>{% if person == user %}<a class="btn btn-ghost" href="{% url 'settings' %}">Edit profile</a>{% elif person.is_verified %}{% include "core/follow_button.html" %}{% endif %}</header>
+<nav class="shop-tabs" aria-label="Shop sections">
+  <a href="#listings" aria-current="page">Listings <span>{{ stock|length }}</span></a>
+  <a href="#reviews">Reviews <span>{{ reviews|length }}</span></a>
+</nav>
+
+<section class="shop-section" data-section="listings" aria-label="Active listings">
+  <div class="grid">
+    {% for item in stock %}
+    <a class="card-item" href="{% url 'product' item.id %}">
+      <div class="thumb">{% if item.photo %}<img src="{{ item.photo }}" loading="lazy" alt="">{% else %}{{ item.category }}{% endif %}</div>
+      <h3>{{ item.title }}</h3>
+      <p class="price">{% if item.price != None %}₱{{ item.price|floatformat:"-2g" }}{% else %}Swap only{% endif %}</p>
+    </a>
+    {% empty %}<p class="muted">No active listings yet.</p>{% endfor %}
+  </div>
+</section>
+
+<section class="shop-section shop-reviews" data-section="reviews" hidden>
+  <div class="shop-feed">
+    <div class="review-heading">
+      <h2 id="reviewHeading" tabindex="-1">Reviews</h2>
+      <button class="link" type="button" id="clearRating" hidden>Show all reviews</button>
+    </div>
+    <p class="muted small">The rating uses each student's latest public score. Reviews include each published trade.</p>
+    {% for review in reviews %}
+    <article class="shop-entry" data-stars="{{ review.stars }}">
+      <a class="profile-id" href="{% url 'student_shop' review.rater_id %}">
+        {% include "core/avatar.html" with person=review.rater %}
+        <strong>{{ review.rater.display_name }}</strong>
+      </a>
+      <div class="entry-meta">
+        <span aria-label="{{ review.stars }} / 5">{% include "core/stars.html" with stars=review.stars %}</span>
+        <time>{{ review.created_at|date:"M j, Y" }}</time>
+      </div>
+      {% if review.comment %}<p>{{ review.comment }}</p>{% endif %}
+      {% if review.photo %}<a href="{{ review.photo.url }}" target="_blank" rel="noopener"><img class="review-photo" src="{{ review.photo.url }}" alt="Review photo by {{ review.rater.display_name }}" loading="lazy"></a>{% endif %}
+      <div class="trade-reference">
+        <span>{% if review.meetup.evidence == "verified" %}Verified trade{% else %}Completed trade{% endif %}</span>
+        <a href="{% url 'product' review.meetup.offer.listing_id %}" aria-label="For {{ review.meetup.offer.listing.title }}">
+          {% if review.thumbnail %}<img src="{{ review.thumbnail }}" loading="lazy" alt="">{% endif %}
+          {{ review.meetup.offer.listing.title }}
+        </a>
+      </div>
+      {% include "core/report_review.html" %}
+    </article>
+    {% endfor %}
+    <p class="muted" id="noReviews" role="status" {% if reviews %}hidden{% endif %}>{% if reviews %}No reviews with this rating yet.{% else %}No reviews yet.{% endif %}</p>
+  </div>
+</section>
+
 {% endblock %}

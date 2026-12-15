@@ -1,0 +1,1 @@
+{% if user != review.rater %}<details class="small"><summary class="link">Report review</summary><form method="post" action="{% url 'report_review' review.pk %}">{% csrf_token %}<button class="btn btn-ghost">Send review and photo to staff</button></form></details>{% endif %}

@@ -1,0 +1,8 @@
+{% extends "core/base.html" %}
+{% block title %}Trading restricted{% endblock %}
+{% block body %}<main class="signup"><h1>Trading restricted</h1>
+<p>{{ user.restriction_note }}</p>
+{% if user.restricted_until %}<p>Access resumes {{ user.restricted_until|date:"M j, Y, g:i A" }}.</p>{% endif %}
+{% if user.appeal %}<p>Your appeal is awaiting staff review.</p>{% else %}
+<form method="post">{% csrf_token %}<label>Explain why this should be reviewed<textarea name="appeal" maxlength="500" required></textarea></label><button class="btn btn-primary">Submit appeal</button></form>{% endif %}
+<form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="link">Log out</button></form></main>{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "moderation/base_staff.html" %}
+{% block title %}Handover photos{% endblock %}
+{% block staff %}
+<h1>Handover photos</h1>
+<p class="muted">Check the handover photo against the listing to verify a completed trade.</p>
+<nav class="pager" aria-label="Handover review status"><a class="link" href="?">All</a>
+{% for value,label in states %}<a class="link" {% if state == value %}aria-current="page"{% endif %} href="?state={{ value }}">{{ label }}</a>{% endfor %}</nav>
+<div class="row-card">
+  <table class="table">
+    <thead><tr><th>Listing</th><th>Seller</th><th>Buyer</th><th>Meetup location</th><th>Proof</th></tr></thead>
+    <tbody>
+    {% for trade in page %}
+      <tr>
+        <td><strong>{{ trade.offer.listing.title }}</strong><br><small class="muted">Trade #{{ trade.offer_id }}</small></td>
+        <td>{{ trade.offer.listing.seller.display_name }}</td>
+        <td>{{ trade.offer.buyer.display_name }}</td>
+        <td>{{ trade.location }}</td>
+        <td><strong>{{ trade.get_evidence_display }}</strong><p>{{ trade.review_note }}</p>
+          <details><summary>Compare photos</summary>
+          {% with photo=trade.offer.listing.cover_photo swap=trade.offer.offered_listing.cover_photo %}
+          {% if photo %}<a href="{{ photo.image.url }}" target="_blank" rel="noopener"><img src="{{ photo.image.url }}" alt="Listing" width="110"></a>{% endif %}
+          {% if swap %}<img src="{{ swap.image.url }}" alt="Swap item" width="110">{% elif trade.offer.swap_photo %}<img src="{{ trade.offer.swap_photo.url }}" alt="Swap item" width="110">{% endif %}
+          {% endwith %}
+          <a class="link" href="/market/offers/{{ trade.offer_id }}/handover/" target="_blank" rel="noopener">View handover photo</a>
+          <form method="post" action="{% url 'moderation:evidence' trade.pk %}">{% csrf_token %}
+            <select name="state" required aria-label="Evidence decision"><option value="">Decision</option><option value="verified">Verify trade</option><option value="flagged">Flag for investigation</option><option value="retry">Request new photo</option></select>
+            <input name="note" maxlength="255" placeholder="Reason for flag or request"><button class="btn btn-primary btn-sm">Save decision</button>
+          </form></details></td>
+      </tr>
+    {% empty %}<tr><td colspan="5" class="muted">No handover photos yet.</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  {% if page.paginator.num_pages > 1 %}<nav class="pager" aria-label="Pages">
+    {% if page.has_previous %}<a class="link" href="?state={{ state }}&amp;page={{ page.previous_page_number }}">Newer</a>{% endif %}
+    <span class="muted">Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+    {% if page.has_next %}<a class="link" href="?state={{ state }}&amp;page={{ page.next_page_number }}">Older</a>{% endif %}
+  </nav>{% endif %}
+</div>
+{% endblock %}

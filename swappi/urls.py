@@ -13,4 +13,4 @@ urlpatterns = [
 ]
 
 if settings.DEBUG:
-    urlpatterns += [re_path(r"^media/(?P<folder>listings|swaps|avatars)/(?P<path>.+)$", serve_media)]
+    urlpatterns += [re_path(r"^media/(?P<folder>listings|swaps|avatars|reviews)/(?P<path>.+)$", serve_media)]

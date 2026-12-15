@@ -10,8 +10,11 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>Dashboard</a>
     <a class="nav-link {% if section == 'verification' %}active{% endif %}" {% if section == 'verification' %}aria-current="page"{% endif %} href="{% url 'moderation:verification_queue' %}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m8 12 3 3 5-6"/></svg>Student verification{% if pending_verifications %}<span class="badge hot">{{ pending_verifications }}</span>{% endif %}</a>
+    <a class="nav-link {% if section == 'students' %}active{% endif %}" href="{% url 'moderation:students' %}"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Students &amp; appeals</a>
     <a class="nav-link {% if section == 'reports' %}active{% endif %}" {% if section == 'reports' %}aria-current="page"{% endif %} href="{% url 'moderation:report_queue' %}">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg>Reported listings{% if open_reports %}<span class="badge hot">{{ open_reports }}</span>{% endif %}</a>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></svg>Reports{% if open_reports %}<span class="badge hot">{{ open_reports }}</span>{% endif %}</a>
+    <a class="nav-link {% if section == 'handovers' %}active{% endif %}" {% if section == 'handovers' %}aria-current="page"{% endif %} href="{% url 'moderation:handovers' %}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h4l2-3h6l2 3h4v14H3z"/><circle cx="12" cy="13" r="4"/></svg>Handover photos</a>
     <a class="nav-link {% if section == 'disputes' %}active{% endif %}" {% if section == 'disputes' %}aria-current="page"{% endif %} href="{% url 'moderation:dispute_queue' %}">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4zM8 8h8M8 12h5"/></svg>Meetup disputes{% if open_disputes %}<span class="badge hot">{{ open_disputes }}</span>{% endif %}</a>
     <a class="nav-link {% if section == 'audit' %}active{% endif %}" {% if section == 'audit' %}aria-current="page"{% endif %} href="{% url 'moderation:audit_log' %}">

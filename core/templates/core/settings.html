@@ -1,11 +1,11 @@
 {% extends "core/app_base.html" %}
-{% block title %}Settings{% endblock %}
+{% block title %}Edit profile{% endblock %}
 {% block content %}
 <div class="create-head">
-  <div><h1 class="h-lg">Settings</h1><p class="muted small">Other students see your photo and bio.</p></div>
-  <a class="link" href="{% url 'my_shop' %}">View my profile</a>
+  <div><h1 class="h-lg">Edit profile</h1><p class="muted small">Other students see your photo and bio.</p></div>
+  <a class="link" href="{% url 'my_shop' %}">Cancel</a>
 </div>
-{% if saved %}<p class="saved-note" role="status">Profile saved</p>{% endif %}
+
 
 <form class="card settings" method="post" enctype="multipart/form-data">
   {% csrf_token %}
@@ -29,4 +29,9 @@
   </dl>
   <button class="btn btn-primary" type="submit">Save changes</button>
 </form>
+<details class="row-card"><summary>Deactivate account</summary>
+<p>Deactivation hides your shop and cancels open offers and meetups. Trade records remain. Contact staff to restore access.</p>
+<form method="post" action="{% url 'deactivate' %}">{% csrf_token %}<label>Current password<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="btn btn-ghost">Deactivate my account</button>
+</form></details>
 {% endblock %}

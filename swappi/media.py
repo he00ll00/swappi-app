@@ -9,12 +9,16 @@ import os
 import re
 
 from django.conf import settings
+from django.core.exceptions import SuspiciousFileOperation
 from django.http import FileResponse, Http404, HttpResponse
 from django.utils._os import safe_join
 
 
 def serve_media(request, folder, path):
-    full = safe_join(settings.MEDIA_ROOT, folder, path)
+    try:
+        full = safe_join(safe_join(settings.MEDIA_ROOT, folder), path)
+    except SuspiciousFileOperation:
+        raise Http404
     if not os.path.isfile(full):
         raise Http404
     size = os.path.getsize(full)

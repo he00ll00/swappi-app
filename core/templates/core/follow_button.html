@@ -1,0 +1,4 @@
+<button type="button" class="btn follow-shop" data-follow-url="{% url 'follow_shop' person.pk %}"
+        aria-pressed="{{ followed|yesno:'true,false' }}" aria-label="Follow {{ person.display_name }}">
+  {% if followed %}Following{% else %}Follow{% endif %}
+</button>

@@ -1,0 +1,35 @@
+{% extends "core/app_base.html" %}
+{% block title %}Following{% endblock %}
+{% block content %}
+<div class="browse-head">
+  <div>
+    <h1 class="h-lg">Following</h1>
+    <p class="muted small">Latest products from shops you follow{% if shops %} &middot; <span id="followingCount" aria-live="polite"></span>{% endif %}</p>
+  </div>
+  {% if shops %}
+  <div class="browse-tools">
+    <select id="shopFilter" aria-label="Filter by shop">
+      <option value="">All followed shops</option>
+      {% for shop in shops %}<option value="{{ shop.pk }}">{{ shop.display_name }}</option>{% endfor %}
+    </select>
+  </div>
+  {% endif %}
+</div>
+{% if shops %}
+<div class="grid" id="grid"></div>
+<div class="empty" id="followingEmpty" hidden>
+  <strong>No active listings right now.</strong>
+  <p class="muted small">New products will appear here when these shops post them.</p>
+</div>
+{{ listings|json_script:"seed-listings" }}
+{% else %}
+<div class="empty">
+  <strong>You're not following any shops yet.</strong>
+  <p class="muted small">Search for a student in Discover and tap Follow on their shop.</p>
+  <a class="link" href="{% url 'discover' %}">Go to Discover</a>
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if shops %}<script>Swappi.initFollowing();</script>{% endif %}
+{% endblock %}

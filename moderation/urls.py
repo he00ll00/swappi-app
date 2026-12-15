@@ -18,6 +18,9 @@ urlpatterns = [
     path("accounts/", staff_accounts.staff_list, name="staff_list"),
     path("accounts/<int:pk>/", staff_accounts.staff_action, name="staff_action"),
     path("set-password/<uidb64>/<token>/", staff_accounts.SetPasswordView.as_view(), name="set_password"),
+    path("students/", views.students, name="students"),
+    path("handovers/<int:pk>/", views.evidence, name="evidence"),
+    path("handovers/", views.handovers, name="handovers"),
     path("disputes/", views.dispute_queue, name="dispute_queue"),
     path("disputes/<int:pk>/", views.dispute_decide, name="dispute_decide"),
 ]

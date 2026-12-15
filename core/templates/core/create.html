@@ -46,7 +46,10 @@
     <div class="field" id="priceField"><label for="price">Price (PHP)</label><div class="prefix"><span>₱</span><input id="price" type="number" min="1" placeholder="0"></div><small class="error"></small></div>
 
     <div class="field" id="swapField" hidden><label for="swapFor">Open to swapping for</label><input id="swapFor" placeholder="e.g. A crochet top, size S–M"><small class="error"></small></div>
-    <p class="muted small">Campus meetups only. No online payments.</p>
+    <div class="field"><label for="meetupSpot">Preferred meetup spot</label>
+      <select id="meetupSpot">{% for value, label in meetup_spots %}<option value="{{ value }}">{{ label }}</option>{% endfor %}</select>
+    </div>
+    <p class="muted small">Meet on campus and pay in person.</p>
     <button class="btn btn-primary btn-block" type="submit">Publish listing</button>
   </section>
 </form>

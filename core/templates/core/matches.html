@@ -14,6 +14,7 @@
   <p><strong>No matches yet.</strong></p>
 </div>
 
+{{ meetup_spots|json_script:"meetup-spots" }}
 {{ listings|json_script:"seed-listings" }}
 {% endblock %}
 {% block scripts %}

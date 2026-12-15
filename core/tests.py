@@ -1,5 +1,9 @@
 from io import BytesIO, StringIO
 from pathlib import Path
+from urllib.parse import urlsplit
+from django.core import mail
+from django.core.cache import cache
+from unittest.mock import patch
 from tempfile import TemporaryDirectory
 
 from PIL import Image
@@ -55,8 +59,17 @@ class StudentShopTests(TestCase):
             self.assertEqual(self.purchases.post(action_url, {"action":"rate","stars":"5","comment":"Too early"}).status_code, 400)
             self.assertEqual(self.sales.post(action_url, {"action":"completed", "code": code}).status_code, 400)
             self.assertEqual(handover(self.sales, code).status_code, 200)
-            proof = self.purchases.get(f"/market/offers/{offer.pk}/handover/")
+            proof_url = action_url + "handover/"
+            for student in (self.sales, self.purchases):
+                self.assertEqual(student.get(proof_url).status_code, 404)
+                self.assertNotContains(student.get("/offers/"), proof_url)
+                self.assertEqual(student.get("/staff/handovers/").status_code, 302)
+            staff = Client()
+            staff.force_login(User.objects.create(username="staff", email="staff@example.test", is_staff=True))
+            self.assertContains(staff.get("/staff/handovers/"), proof_url)
+            proof = staff.get(proof_url)
             self.assertEqual(proof.status_code, 200)
+            self.assertEqual(b"".join(proof.streaming_content), image.getvalue())
             proof.close()
             stranger = Client()
             stranger.force_login(User.objects.create(username="jo", email="jo@example.test", verification_status="verified"))
@@ -65,15 +78,74 @@ class StudentShopTests(TestCase):
             self.assertEqual(self.purchases.post(action_url, {"action": "problem", "reason": "other"}).status_code, 400)
             self.assertEqual(Listing.objects.get(pk=pk).status, "sold")
             self.assertContains(self.purchases.post(action_url, {"action":"rate","stars":"5"}), "comment", status_code=400)
-            self.purchases.post(action_url, {"action":"rate","stars":"5","comment":"Great seller"})
-            self.purchases.post(action_url, {"action":"rate","stars":"4","comment":"Item as described"})
-            self.assertEqual(Rating.objects.filter(ratee=self.seller, stars=4).count(), 1)
+            review = {"action": "rate", "stars": "5", "comment": "Great seller"}
+            invalid = SimpleUploadedFile("bad.png", b"invalid", content_type="image/png")
+            self.assertEqual(self.purchases.post(action_url, {**review, "review_photo": invalid}).status_code, 400)
+            upload = SimpleUploadedFile("item.png", image.getvalue(), content_type="image/png")
+            self.assertEqual(self.purchases.post(action_url, {**review, "review_photo": upload}).status_code, 200)
+            photo_url = Rating.objects.get().photo.url
+            retry = self.purchases.post(action_url, {**review, "stars": "4", "comment": "Item as described"})
+            self.assertContains(retry, "already reviewed", status_code=400)
+            self.assertEqual(Rating.objects.get().stars, 5)
+            self.assertNotContains(self.sales.get("/offers/"), photo_url)
+            self.assertNotContains(self.sales.get("/profile/"), "Great seller")
+            self.assertEqual(self.sales.post(action_url, {**review, "comment": "Great buyer"}).status_code, 200)
             page = self.purchases.get(f"/students/{self.seller.pk}/")
             self.assertContains(page, "Algebra workbook")
             self.assertContains(page, "No active listings yet")
-            self.assertContains(page, "4 / 5")
-            self.assertContains(page, "Item as described")
+            self.assertContains(page, "5 / 5")
+            self.assertContains(page, "Great seller")
             self.assertContains(page, "For Algebra workbook")
+            self.assertContains(page, photo_url)
+            product = self.purchases.get(f"/listings/{pk}/")
+            self.assertContains(product, photo_url)
+            self.assertContains(product, f'href="/students/{self.seller.pk}/"')
+            self.assertContains(self.sales.get("/offers/"), photo_url)
+            self.assertEqual(self.purchases.post(action_url, {**review, "remove_photo": "1"}).status_code, 400)
+            self.assertEqual(Rating.objects.get(rater=self.buyer).photo.url, photo_url)
+            self.assertEqual(Rating.objects.count(), 2)
+
+    def test_handover_closes_competing_offers_and_reviews_are_per_student(self):
+        from core.market import offer_rows
+        from accounts.models import Follow
+
+        other = User.objects.create(username="other", email="other@example.test", verification_status="verified")
+        Follow.objects.create(follower=other, shop=self.seller)
+        category = Category.objects.get(name="Books")
+        book = Listing.objects.create(seller=self.seller, title="Book", category=category)
+        pen = Listing.objects.create(seller=self.buyer, title="Pen", category=category)
+        pad = Listing.objects.create(seller=other, title="Pad", category=category)
+        deal = Offer.objects.create(listing=book, buyer=self.buyer, offer_type="swap", offered_listing=pen)
+        rival = Offer.objects.create(listing=book, buyer=other, offer_type="cash", amount=10)
+        swap = Offer.objects.create(listing=pad, buyer=self.buyer, offer_type="swap", offered_listing=pen, status="countered")
+        unrelated = Offer.objects.create(listing=pad, buyer=self.seller, offer_type="cash", amount=15)
+        url = f"/market/offers/{deal.pk}/"
+
+        def row(user, offer=deal):
+            return next(r for r in offer_rows(user) if r["id"] == str(offer.pk))
+
+        self.assertEqual(row(self.buyer)["trader"]["followers"], 1)
+        self.assertContains(self.purchases.get(f"/listings/{book.pk}/"), "<dt>Followers</dt><dd>1</dd>")
+        self.assertEqual(self.sales.post(url, {"action": "accepted"}).status_code, 200)
+        self.assertEqual(row(self.seller)["section"], "received")
+        self.assertEqual(row(other, rival)["section"], "sent")
+        self.assertFalse(other.notifications.exists())
+        image = BytesIO()
+        Image.new("RGB", (3, 3)).save(image, "PNG")
+        with TemporaryDirectory() as folder, override_settings(MEDIA_ROOT=folder):
+            result = self.sales.post(url, {"action": "completed", "code": deal.meetup.code,
+                "photo": SimpleUploadedFile("proof.png", image.getvalue(), content_type="image/png")})
+            self.assertEqual(result.status_code, 200, result.content)
+            self.assertEqual(row(other, rival)["section"], "closed")
+            self.assertEqual(row(other, swap)["status"], "traded")
+            self.assertEqual(row(other, unrelated)["section"], "received")
+            self.assertEqual(other.notifications.filter(url="/offers/#closed").count(), 2)
+            self.assertTrue(self.buyer.notifications.filter(title="Trade completed").exists())
+            self.assertEqual(row(self.buyer)["section"], "review")
+            self.assertEqual(row(self.seller)["section"], "review")
+            self.purchases.post(url, {"action": "rate", "stars": "5", "comment": "Very good"})
+            self.assertEqual(row(self.buyer)["section"], "completed")
+            self.assertEqual(row(self.seller)["section"], "review")
 
     def test_category_suggestion_can_be_overridden_on_publish(self):
         from listings.models import CategoryPrediction
@@ -189,6 +261,9 @@ class StudentShopTests(TestCase):
 
     def test_student_sets_photo_and_bio_and_gets_an_initial_by_default(self):
         self.assertEqual(self.seller.initial, "S")
+        self.assertEqual(User(first_name="rajik", email="202400001@wmsu.edu.ph").initial, "R")
+        self.assertEqual(User(last_name="Salih", username="123").initial, "S")
+        self.assertEqual(User(username="123").initial, "?")
         image = BytesIO()
         Image.new("RGB", (3, 3)).save(image, "PNG")
         with TemporaryDirectory() as folder, override_settings(MEDIA_ROOT=folder):
@@ -226,6 +301,11 @@ class StudentShopTests(TestCase):
                 offer.meetup.refresh_from_db()
                 self.assertEqual(send(offer.meetup.code).status_code, 200)
                 self.purchases.post(url, {"action": "rate", "stars": stars, "comment": "Traded fine"})
+        from django.utils import timezone
+        from datetime import timedelta
+        from offers.models import Meetup
+        self.assertEqual(self.seller.rating_summary()["count"], 0)
+        Meetup.objects.update(completed_at=timezone.now() - timedelta(days=15))
         self.assertEqual(self.seller.rating_summary(), {"avg": 5, "count": 1})
         self.assertEqual((self.seller.completed_trades_count(), self.seller.trading_partners_count()), (2, 1))
 
@@ -242,7 +322,7 @@ class StudentShopTests(TestCase):
         staff.post(f"/staff/reports/{report.pk}/", {"action": "remove_listing"})
         offer.refresh_from_db()
         self.assertEqual(offer.status, "declined")
-        self.assertContains(self.sales.get("/discover/"), "Notifications, 1 unread")
+        self.assertContains(self.sales.get("/discover/"), "Notifications, 2 unread")
         self.assertContains(self.sales.get("/notifications/"), "A listing of yours was removed")
         self.assertNotContains(self.sales.get("/discover/"), "Notifications, 1 unread")
 
@@ -290,7 +370,8 @@ class StudentShopTests(TestCase):
 
 class StudentRegistrationTests(TestCase):
     def setUp(self):
-        self.fields = dict(first_name="Ari", last_name="Rivera", email="Ari@WMSU.edu.ph",
+        cache.clear()
+        self.fields = dict(first_name="Ari", last_name="Rivera", email="TY202400001@WMSU.edu.ph",
                            password1="ClearCampus!8426", password2="ClearCampus!8426")
 
     def test_password_needs_cases_a_number_and_a_symbol(self):
@@ -299,18 +380,40 @@ class StudentRegistrationTests(TestCase):
             self.assertContains(response, reason)
         self.assertFalse(User.objects.exists())
 
+    def test_resend_countdown_survives_refresh_and_blocks_early_requests(self):
+        with patch("time.time", return_value=1700000000):
+            self.client.post("/register/", self.fields)
+            self.assertContains(self.client.get("/register/email/"), "Resend email in 60s")
+        with patch("time.time", return_value=1700000020):
+            self.client.post("/register/email/")
+            self.assertEqual(len(mail.outbox), 1)
+            self.assertContains(self.client.get("/register/email/"), "Resend email in 40s")
+        with patch("time.time", return_value=1700000061):
+            self.assertContains(self.client.get("/register/email/"), "Resend confirmation email")
+            self.client.post("/register/email/")
+            self.assertEqual(len(mail.outbox), 2)
+
     def test_account_can_sign_in_and_open_its_shop(self):
         self.assertContains(self.client.get("/login/"), 'href="/register/"')
         self.assertContains(self.client.get("/register/"), 'name="password2"')
         response = self.client.post("/register/", {**self.fields, "is_staff": "true", "verification_status": "verified"})
-        self.assertRedirects(response, "/register/enrollment/")
-        user = User.objects.get(email="ari@wmsu.edu.ph")
+        self.assertRedirects(response, "/register/email/")
+        link = urlsplit(mail.outbox[-1].body.splitlines()[-1]).path
+        user = User.objects.get(email="ty202400001@wmsu.edu.ph")
         self.assertTrue(user.check_password(self.fields["password1"]))
         self.assertFalse(user.is_staff or user.is_superuser or user.is_verified)
-        self.assertRedirects(self.client.get("/profile/"), "/register/enrollment/")
+        self.assertRedirects(self.client.get("/profile/"), "/register/enrollment/", fetch_redirect_response=False)
+        self.assertRedirects(self.client.post("/register/enrollment/", {}), "/register/email/")
         self.client.post("/logout/")
         login = self.client.post("/login/", {"username": self.fields["email"], "password": self.fields["password1"]})
-        self.assertRedirects(login, "/register/enrollment/")
+        self.assertRedirects(login, "/register/email/")
+        self.assertContains(self.client.get(link), "Confirm email")
+        with patch("django.core.signing.time.time", return_value=9999999999):
+            self.assertContains(self.client.post(link), "expired")
+        user.refresh_from_db()
+        self.assertFalse(user.email_confirmed)
+        self.assertRedirects(self.client.post(link), "/register/enrollment/")
+        self.assertContains(self.client.post(link), "already used")
         staff = User.objects.create(username="reviewer", email="staff@example.test", is_staff=True)
         reviewer = Client()
         reviewer.force_login(staff)
@@ -323,6 +426,7 @@ class StudentRegistrationTests(TestCase):
             self.assertContains(self.client.post("/register/enrollment/", {"student_id":"12345"}), "This field is required")
             self.assertRedirects(submit(), "/register/enrollment/")
             req = user.verification_requests.get()
+            self.assertEqual(req.student_id, "2024-00001")
             review_url = f"/staff/verification/{req.pk}/"
             self.assertContains(reviewer.get("/staff/verification/"), user.email)
             self.assertEqual(self.client.get(review_url + "proof/").status_code, 302)
@@ -341,8 +445,28 @@ class StudentRegistrationTests(TestCase):
         self.assertContains(duplicate, "An account already uses this email")
         self.assertEqual(User.objects.filter(is_staff=False).count(), 1)
 
+    def test_student_password_recovery_preserves_enrollment(self):
+        self.client.post("/register/", self.fields)
+        user = User.objects.get(email="ty202400001@wmsu.edu.ph")
+        user.email_confirmed = True
+        user.verification_status = "verified"
+        user.save()
+        self.client.logout()
+        mail.outbox.clear()
+        self.client.post("/password/reset/", {"email": "unknown@wmsu.edu.ph"})
+        self.assertFalse(mail.outbox)
+        self.assertRedirects(self.client.post("/password/reset/", {"email": user.email}), "/password/reset/sent/")
+        link = urlsplit(next(line for line in mail.outbox[0].body.splitlines() if line.startswith("http"))).path
+        confirm = self.client.get(link).url
+        self.assertContains(self.client.post(confirm, {"new_password1": "onlylowercase", "new_password2": "onlylowercase"}), "a symbol")
+        password = "NewCampus!7531"
+        self.assertRedirects(self.client.post(confirm, {"new_password1": password, "new_password2": password}), "/password/reset/complete/")
+        self.assertContains(self.client.get(link), "already been used")
+        user.refresh_from_db()
+        self.assertTrue(user.check_password(password) and user.email_confirmed and user.is_verified)
+
     def test_rejects_invalid_email_and_passwords(self):
-        for updates in ({"email": "ari@example.com"}, {"password2": "mismatch"},
+        for updates in ({"email": "ari@example.com"}, {"email": "ari@wmsu.edu.ph"}, {"password2": "mismatch"},
                         {"password1": "123", "password2": "123"}):
             with self.subTest(updates=list(updates)):
                 response = self.client.post("/register/", {**self.fields, **updates})
@@ -357,4 +481,87 @@ class SeedDemoTests(TestCase):
                 call_command("seed_demo", password="Quiet!Campus8426", stdout=StringIO())
             self.assertEqual(Listing.objects.count(), 8)
             self.assertTrue(all(l.cover_photo.image.storage.exists(l.cover_photo.image.name) for l in Listing.objects.all()))
-            self.assertTrue(User.objects.get(email="sam.demo@wmsu.edu.ph").is_verified)
+            self.assertTrue(User.objects.get(email="ty202400001@wmsu.example").is_verified)
+
+class ShopFollowTests(TestCase):
+    def setUp(self):
+        self.viewer = User.objects.create(username="viewer", first_name="Ana", email="ana@example.test",
+                                          verification_status="verified")
+        self.owner = User.objects.create(username="private-login", first_name="Dixon", last_name="Trumata",
+                                         email="private@example.test", student_id="2024-11111",
+                                         verification_status="verified")
+        self.client.force_login(self.viewer)
+        self.url = f"/students/{self.owner.pk}/follow/"
+
+    def test_search_only_returns_other_verified_shops_and_public_fields(self):
+        for i, fields in enumerate([{"is_staff": True}, {"is_active": False}, {"verification_status": "pending"}]):
+            attrs = {"first_name": "Dixon", "verification_status": "verified", **fields}
+            hidden = User.objects.create(username=f"other{i}", email=f"other{i}@example.test", **attrs)
+            self.assertEqual(self.client.post(f"/students/{hidden.pk}/follow/", {"action": "follow"}).status_code, 404)
+        for q in ("dIXon", "Dixon T.", "Dixon Trumata"):
+            result = self.client.get("/market/shops/", {"q": q}).json()
+            self.assertEqual(result["count"], 1)
+            self.assertIn("Dixon T.", result["html"])
+            self.assertIn(self.url, result["html"])
+            for value in (self.owner.email, self.owner.student_id, self.owner.username):
+                self.assertNotIn(value, result["html"])
+        for q in ("", "Ana", self.owner.email, self.owner.student_id):
+            self.assertEqual(self.client.get("/market/shops/", {"q": q}).json()["count"], 0)
+        self.assertContains(self.client.get("/discover/"), "Search products and shops")
+        self.assertNotContains(self.client.get("/profile/"), "data-follow-url")
+
+    def test_follow_counts_and_alerts(self):
+        self.assertEqual(self.client.post(f"/students/{self.viewer.pk}/follow/", {"action": "follow"}).status_code, 400)
+        self.assertEqual(self.client.get(self.url).status_code, 405)
+        for _ in range(2):
+            self.assertEqual(self.client.post(self.url, {"action": "follow"}).json(), {"following": True, "followers": 1})
+        self.assertEqual(self.client.get("/profile/").context["following"], 1)
+        self.assertContains(self.client.get(f"/students/{self.owner.pk}/"), 'id="followerCount">1')
+        self.assertIn("Following", self.client.get("/market/shops/", {"q": "Dixon"}).json()["html"])
+        seller = Client()
+        seller.force_login(self.owner)
+        image = BytesIO()
+        Image.new("RGB", (4, 4)).save(image, "PNG")
+
+        def publish():
+            response = seller.post("/market/publish/", {
+                "title": "New workbook", "description": "Unused book", "condition": "used",
+                "category": Category.objects.get(name="Books").pk, "listing_type": "sale", "price": "250",
+                "photos": SimpleUploadedFile("book.png", image.getvalue(), content_type="image/png"),
+            })
+            self.assertEqual(response.status_code, 200, response.content)
+            return response.json()["id"]
+
+        with TemporaryDirectory() as folder, override_settings(MEDIA_ROOT=folder):
+            pk = publish()
+            self.assertEqual(self.viewer.notifications.get().url, f"/listings/{pk}/")
+            self.assertContains(self.client.get("/notifications/"), f'href="/listings/{pk}/"')
+            self.assertEqual(self.client.post(self.url, {"action": "unfollow"}).json(), {"following": False, "followers": 0})
+            publish()
+            self.assertEqual(self.viewer.notifications.count(), 1)
+
+    def test_follow_notification_and_following_feed(self):
+        category = Category.objects.get(name="Books")
+        other = User.objects.create(username="third", email="third@example.test", verification_status="verified")
+        Listing.objects.create(seller=other, title="Other shop", category=category, price=15)
+        Listing.objects.create(seller=self.owner, title="Sold", category=category, status="sold", price=15)
+        for title in ("Older", "Newer"):
+            Listing.objects.create(seller=self.owner, title=title, category=category, price=15)
+        self.assertContains(self.client.get("/following/"), "Go to Discover")
+        for _ in range(2):
+            self.client.post(self.url, {"action": "follow"})
+        notice = self.owner.notifications.get()
+        self.assertIn("Ana", notice.body)
+        self.assertEqual(notice.url, f"/students/{self.viewer.pk}/")
+        self.assertFalse(other.notifications.exists())
+        feed = self.client.get("/following/")
+        self.assertContains(feed, "All followed shops")
+        self.assertEqual([item["title"] for item in feed.context["listings"]], ["Newer", "Older"])
+        self.owner.verification_status = "pending"
+        self.owner.save(update_fields=["verification_status"])
+        self.assertEqual(self.client.get("/following/").context["listings"], [])
+        self.owner.verification_status = "verified"
+        self.owner.save(update_fields=["verification_status"])
+        self.client.post(self.url, {"action": "unfollow"})
+        self.assertEqual(self.client.get("/following/").context["listings"], [])
+        self.assertEqual(self.owner.notifications.count(), 1)

@@ -6,6 +6,8 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from offers.models import Message, Offer
+from . import trades
+from moderation.models import Report
 from .market import cover_url, problem, trust_profile
 from .views import student_required
 
@@ -52,13 +54,15 @@ def inbox(request, pk=None):
     thread = None
     if current:
         other = current.other_party(user)
-        thread = dict(
+        blocked = trades.blocked(user, other)
+        thread = dict(blocked=blocked, blocked_by_me=user.blocked.filter(pk=other.pk).exists(),
             offer=current, other=other, trust=trust_profile(other), summary=summary(current),
             photo=cover_url(current.listing), messages=message_rows(current, user),
             item_photo=current.swap_photo.url if current.swap_photo
             else cover_url(current.offered_listing) if current.offered_listing else None,
-            can_decide=current.status == "pending" and current.listing.seller_id == user.pk,
-            open=current.status in OPEN_FOR_CHAT)
+            can_decide=current.status == "pending" and current.listing.seller_id == user.pk and not (
+                current.held or current.buyer_reconfirm or current.seller_reconfirm or blocked),
+            open=current.status in OPEN_FOR_CHAT and not blocked)
 
     archived = current.status not in OPEN_FOR_CHAT if current else request.GET.get("view") == "archived"
     conversations = []
@@ -84,7 +88,7 @@ def inbox(request, pk=None):
 def poll(request, pk):
     offer = get_object_or_404(my_offers(request.user), pk=pk)
     after = request.GET.get("after", "0")
-    return JsonResponse({"messages": message_rows(offer, request.user, int(after) if after.isdigit() else 0),
+    return JsonResponse({"blocked": trades.blocked(request.user, offer.other_party(request.user)), "messages": message_rows(offer, request.user, int(after) if after.isdigit() else 0),
                          "status": offer.status,
                          "online": offer.other_party(request.user).is_online,
                          "presence": offer.other_party(request.user).presence_label})
@@ -94,6 +98,8 @@ def poll(request, pk):
 @require_POST
 def send(request, pk):
     offer = get_object_or_404(my_offers(request.user), pk=pk)
+    if trades.blocked(request.user, offer.other_party(request.user)):
+        return problem("Messaging is blocked.")
     body = request.POST.get("body", "").strip()
     if offer.status not in OPEN_FOR_CHAT:
         return problem("This offer is closed, so you can no longer message about it.")
@@ -101,3 +107,22 @@ def send(request, pk):
         return problem("Write a message of up to 1000 characters.")
     Message.objects.create(offer=offer, sender=request.user, body=body)
     return JsonResponse({"ok": True})
+
+
+@student_required
+@require_POST
+def safety(request, pk):
+    from django.shortcuts import redirect
+    offer = get_object_or_404(my_offers(request.user), pk=pk)
+    other = offer.other_party(request.user)
+    action = request.POST.get("action")
+    if action == "block":
+        request.user.blocked.add(other)
+        request.user.follower_links.filter(follower=other).delete()
+        request.user.following_links.filter(shop=other).delete()
+    elif action == "unblock":
+        request.user.blocked.remove(other)
+    elif action == "report":
+        Report.objects.get_or_create(conversation=offer, reporter=request.user, status="open", defaults={
+            "reported_user": other, "reason": "harassment", "details": "Reported conversation"})
+    return redirect("chat", pk=pk)

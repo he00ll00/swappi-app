@@ -36,6 +36,6 @@ def settings_page(request):
         person.save(update_fields=["avatar", "bio"])
         if old and old != person.avatar.name:
             person.avatar.storage.delete(old)
-        return redirect("/settings/?saved=1")
+        return redirect("my_shop")
     return render(request, "core/settings.html",
-                  {"form": form, "saved": request.GET.get("saved"), "active": "settings"})
+                  {"form": form})
