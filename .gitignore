@@ -12,6 +12,7 @@ staticfiles/
 # Local presentation data and private transfer keys
 *.key
 .demo-data/
+.sample-data/
 .demo-stage-*/
 .demo-env/
 wheels/

@@ -1,0 +1,2009 @@
+[
+  {
+    "model": "accounts.user",
+    "pk": 1,
+    "fields": {
+      "password": "!",
+      "last_login": null,
+      "is_superuser": true,
+      "username": "admin",
+      "first_name": "Swappi",
+      "last_name": "Admin",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2026-07-30T09:00:00+08:00",
+      "email": "admin@swappi.example",
+      "student_id": null,
+      "college": "Office of Student Affairs",
+      "course": "",
+      "year_level": null,
+      "bio": "",
+      "avatar": "",
+      "verification_status": "verified",
+      "renewal_due": null,
+      "restricted_until": null,
+      "banned": false,
+      "restriction_note": "",
+      "appeal": "",
+      "no_shows": 0,
+      "email_confirmed": false,
+      "last_seen": null,
+      "groups": [],
+      "user_permissions": [],
+      "blocked": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 2,
+    "fields": {
+      "password": "!",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "dixon",
+      "first_name": "Dixon",
+      "last_name": "Trumata",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-08-06T09:00:00+08:00",
+      "email": "dixon@swappi.example",
+      "student_id": "2024-00002",
+      "college": "College of Computing Studies",
+      "course": "BS Computer Science",
+      "year_level": 3,
+      "bio": "CS student. Into thrifted tops and bags.",
+      "avatar": "avatars/.jpg",
+      "verification_status": "verified",
+      "renewal_due": "2027-06-13",
+      "restricted_until": null,
+      "banned": false,
+      "restriction_note": "",
+      "appeal": "",
+      "no_shows": 0,
+      "email_confirmed": false,
+      "last_seen": null,
+      "groups": [],
+      "user_permissions": [],
+      "blocked": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 3,
+    "fields": {
+      "password": "!",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "johny",
+      "first_name": "Johny",
+      "last_name": "Saavedra",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-08-13T09:00:00+08:00",
+      "email": "johny@swappi.example",
+      "student_id": "2024-00003",
+      "college": "College of Liberal Arts",
+      "course": "AB English",
+      "year_level": 4,
+      "bio": "Clearing my closet one tank at a time.",
+      "avatar": "avatars/mitsuki_.jpg",
+      "verification_status": "verified",
+      "renewal_due": "2027-06-13",
+      "restricted_until": null,
+      "banned": false,
+      "restriction_note": "",
+      "appeal": "",
+      "no_shows": 0,
+      "email_confirmed": false,
+      "last_seen": null,
+      "groups": [],
+      "user_permissions": [],
+      "blocked": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 12,
+    "fields": {
+      "password": "!",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "student12",
+      "first_name": "asdas",
+      "last_name": "asdasd",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-08T09:59:20.255Z",
+      "email": "student12@swappi.example",
+      "student_id": "2024-00012",
+      "college": "",
+      "course": "",
+      "year_level": null,
+      "bio": "",
+      "avatar": "",
+      "verification_status": "unverified",
+      "renewal_due": null,
+      "restricted_until": null,
+      "banned": false,
+      "restriction_note": "",
+      "appeal": "",
+      "no_shows": 0,
+      "email_confirmed": false,
+      "last_seen": null,
+      "groups": [],
+      "user_permissions": [],
+      "blocked": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 13,
+    "fields": {
+      "password": "!",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "student13",
+      "first_name": "asdad",
+      "last_name": "asdasda",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-08T10:00:23.520Z",
+      "email": "student13@swappi.example",
+      "student_id": "2024-00013",
+      "college": "",
+      "course": "",
+      "year_level": null,
+      "bio": "",
+      "avatar": "",
+      "verification_status": "unverified",
+      "renewal_due": null,
+      "restricted_until": null,
+      "banned": false,
+      "restriction_note": "",
+      "appeal": "",
+      "no_shows": 0,
+      "email_confirmed": false,
+      "last_seen": null,
+      "groups": [],
+      "user_permissions": [],
+      "blocked": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 15,
+    "fields": {
+      "password": "!",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "student15",
+      "first_name": "Dixon",
+      "last_name": "Trumata",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-15T08:15:50.489Z",
+      "email": "student15@swappi.example",
+      "student_id": "2024-00015",
+      "college": "",
+      "course": "",
+      "year_level": null,
+      "bio": "",
+      "avatar": "",
+      "verification_status": "unverified",
+      "renewal_due": null,
+      "restricted_until": null,
+      "banned": false,
+      "restriction_note": "",
+      "appeal": "",
+      "no_shows": 0,
+      "email_confirmed": false,
+      "last_seen": null,
+      "groups": [],
+      "user_permissions": [],
+      "blocked": []
+    }
+  },
+  {
+    "model": "accounts.user",
+    "pk": 16,
+    "fields": {
+      "password": "!",
+      "last_login": null,
+      "is_superuser": false,
+      "username": "alwina",
+      "first_name": "Alwina",
+      "last_name": "Mohammad",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2026-12-15T09:36:21.963Z",
+      "email": "alwina@swappi.example",
+      "student_id": "2024-00016",
+      "college": "",
+      "course": "",
+      "year_level": null,
+      "bio": "",
+      "avatar": "",
+      "verification_status": "verified",
+      "renewal_due": "2027-06-13",
+      "restricted_until": null,
+      "banned": false,
+      "restriction_note": "",
+      "appeal": "",
+      "no_shows": 0,
+      "email_confirmed": true,
+      "last_seen": null,
+      "groups": [],
+      "user_permissions": [],
+      "blocked": []
+    }
+  },
+  {
+    "model": "accounts.verificationrequest",
+    "pk": 1,
+    "fields": {
+      "user": 2,
+      "student_id": "2024-00002",
+      "enrollment_proof": "verification/cor_2023-01234.jpg",
+      "status": "approved",
+      "admin_note": "",
+      "reviewed_by": 1,
+      "reviewed_at": "2026-11-19T09:00:00+08:00",
+      "created_at": "2026-11-18T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "accounts.verificationrequest",
+    "pk": 2,
+    "fields": {
+      "user": 3,
+      "student_id": "2024-00003",
+      "enrollment_proof": "verification/cor_2022-04512.jpg",
+      "status": "approved",
+      "admin_note": "",
+      "reviewed_by": 1,
+      "reviewed_at": "2026-09-24T09:00:00+08:00",
+      "created_at": "2026-09-23T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "accounts.verificationrequest",
+    "pk": 11,
+    "fields": {
+      "user": 16,
+      "student_id": "2024-00016",
+      "enrollment_proof": "verification/9fc3a9fdd42c4de4aae545483f4d871e.png",
+      "status": "approved",
+      "admin_note": "",
+      "reviewed_by": 1,
+      "reviewed_at": "2026-12-15T09:59:14.233Z",
+      "created_at": "2026-12-15T09:41:08.658Z"
+    }
+  },
+  {
+    "model": "accounts.follow",
+    "pk": 1,
+    "fields": {
+      "follower": 16,
+      "shop": 2
+    }
+  },
+  {
+    "model": "accounts.follow",
+    "pk": 2,
+    "fields": {
+      "follower": 16,
+      "shop": 3
+    }
+  },
+  {
+    "model": "accounts.follow",
+    "pk": 3,
+    "fields": {
+      "follower": 2,
+      "shop": 3
+    }
+  },
+  {
+    "model": "accounts.follow",
+    "pk": 4,
+    "fields": {
+      "follower": 3,
+      "shop": 16
+    }
+  },
+  {
+    "model": "listings.category",
+    "pk": 1,
+    "fields": {
+      "name": "Clothing",
+      "slug": "clothing",
+      "sort_order": 1
+    }
+  },
+  {
+    "model": "listings.category",
+    "pk": 2,
+    "fields": {
+      "name": "Bags",
+      "slug": "bags",
+      "sort_order": 2
+    }
+  },
+  {
+    "model": "listings.category",
+    "pk": 3,
+    "fields": {
+      "name": "Shoes",
+      "slug": "shoes",
+      "sort_order": 3
+    }
+  },
+  {
+    "model": "listings.category",
+    "pk": 4,
+    "fields": {
+      "name": "Books & reviewers",
+      "slug": "books-reviewers",
+      "sort_order": 4
+    }
+  },
+  {
+    "model": "listings.category",
+    "pk": 5,
+    "fields": {
+      "name": "Calculators & school supplies",
+      "slug": "calculators-school-supplies",
+      "sort_order": 5
+    }
+  },
+  {
+    "model": "listings.category",
+    "pk": 6,
+    "fields": {
+      "name": "Gadgets & electronics",
+      "slug": "gadgets-electronics",
+      "sort_order": 6
+    }
+  },
+  {
+    "model": "listings.category",
+    "pk": 7,
+    "fields": {
+      "name": "Uniforms",
+      "slug": "uniforms",
+      "sort_order": 7
+    }
+  },
+  {
+    "model": "listings.category",
+    "pk": 8,
+    "fields": {
+      "name": "Dorm & home",
+      "slug": "dorm-home",
+      "sort_order": 8
+    }
+  },
+  {
+    "model": "listings.category",
+    "pk": 9,
+    "fields": {
+      "name": "Others",
+      "slug": "others",
+      "sort_order": 9
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 1,
+    "fields": {
+      "seller": 3,
+      "title": "Everyday ribbed tank",
+      "description": "Gently used ribbed tank in beige. Clean and ready for a new home. Open to swapping for a top.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "35.00",
+      "size": "S–M",
+      "color": "Beige",
+      "trade_for": "A crochet top · Size S–M",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 42,
+      "created_at": "2026-11-19T08:00:00+08:00",
+      "updated_at": "2026-11-20T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 2,
+    "fields": {
+      "seller": 3,
+      "title": "Crochet striped top",
+      "description": "Handmade crochet top with stripes. Worn twice.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "sale",
+      "price": "100.00",
+      "size": "S",
+      "color": "Cream / Black",
+      "trade_for": "",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 23,
+      "created_at": "2026-11-18T07:00:00+08:00",
+      "updated_at": "2026-11-19T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 3,
+    "fields": {
+      "seller": 2,
+      "title": "White short-sleeve blazer",
+      "description": "Unworn, size M. Campus meetups.",
+      "category": 1,
+      "condition": "new",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "sale",
+      "price": "150.00",
+      "size": "M",
+      "color": "White",
+      "trade_for": "",
+      "meetup_spot": "University Library",
+      "status": "active",
+      "view_count": 12,
+      "created_at": "2026-11-19T06:00:00+08:00",
+      "updated_at": "2026-11-20T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 4,
+    "fields": {
+      "seller": 2,
+      "title": "Blue ruched top",
+      "description": "Pre-loved, like new. Ruched front, stretchy fabric.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "trade",
+      "price": null,
+      "size": "S",
+      "color": "Blue",
+      "trade_for": "A mini bag, black or brown",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 19,
+      "created_at": "2026-11-17T05:00:00+08:00",
+      "updated_at": "2026-11-18T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 12,
+    "fields": {
+      "seller": 3,
+      "title": "PE uniform set (shirt + jogging pants)",
+      "description": "WMSU PE uniform, size M. Washed and folded.",
+      "category": 7,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "sale",
+      "price": "200.00",
+      "size": "M",
+      "color": "Red / White",
+      "trade_for": "",
+      "meetup_spot": "Covered Court",
+      "status": "removed",
+      "view_count": 21,
+      "created_at": "2026-11-12T21:00:00+08:00",
+      "updated_at": "2026-11-14T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 15,
+    "fields": {
+      "seller": 2,
+      "title": "Desk lamp (USB)",
+      "description": "Clip-on USB desk lamp, 3 brightness levels.",
+      "category": 8,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "sale",
+      "price": "75.00",
+      "size": "",
+      "color": "White",
+      "trade_for": "",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "removed",
+      "view_count": 0,
+      "created_at": "2026-11-19T18:00:00+08:00",
+      "updated_at": "2026-11-20T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 17,
+    "fields": {
+      "seller": 3,
+      "title": "Kids preloved set (4-5T)",
+      "description": "Cherry print shirt and lilac pants.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "sale",
+      "price": "8.00",
+      "size": "",
+      "color": "",
+      "trade_for": "",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-08T09:21:40.623Z",
+      "updated_at": "2026-12-08T09:21:40.623Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 18,
+    "fields": {
+      "seller": 16,
+      "title": "Quilted shoulder bag",
+      "description": "Black quilted bag with chain strap.",
+      "category": 2,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "50.00",
+      "size": "",
+      "color": "",
+      "trade_for": "cute shirt",
+      "meetup_spot": "Covered Court",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-08T09:21:40.626Z",
+      "updated_at": "2026-12-15T10:44:26.559Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 19,
+    "fields": {
+      "seller": 3,
+      "title": "Preloved tops bundle",
+      "description": "Assorted tops.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "100.00",
+      "size": "",
+      "color": "",
+      "trade_for": "a bag",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-08T09:21:40.629Z",
+      "updated_at": "2026-12-08T09:21:40.630Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 20,
+    "fields": {
+      "seller": 2,
+      "title": "Crossbody bags",
+      "description": "Black crossbody bags.",
+      "category": 2,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "150.00",
+      "size": "",
+      "color": "",
+      "trade_for": "tops",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "sold",
+      "view_count": 0,
+      "created_at": "2026-12-08T09:21:40.632Z",
+      "updated_at": "2026-12-08T09:21:40.633Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 21,
+    "fields": {
+      "seller": 2,
+      "title": "Pray Before Play graphic tee",
+      "description": "White short-sleeve shirt with large distressed black lettering.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "200.00",
+      "size": "",
+      "color": "",
+      "trade_for": "hoodie",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T04:48:24.603Z",
+      "updated_at": "2026-12-15T04:48:24.604Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 22,
+    "fields": {
+      "seller": 3,
+      "title": "Cream ruffled blouse",
+      "description": "Long sleeves with tiered ruffles and front ties.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "50.00",
+      "size": "",
+      "color": "",
+      "trade_for": "denim dress",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "sold",
+      "view_count": 0,
+      "created_at": "2026-12-15T04:48:24.626Z",
+      "updated_at": "2026-12-15T04:48:24.627Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 23,
+    "fields": {
+      "seller": 2,
+      "title": "Abstract stripe button-up",
+      "description": "White collared shirt with a black and red line print.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "50.00",
+      "size": "S-M",
+      "color": "",
+      "trade_for": "denim set",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T04:48:24.634Z",
+      "updated_at": "2026-12-15T04:48:24.634Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 24,
+    "fields": {
+      "seller": 3,
+      "title": "Lavender kids top and leggings",
+      "description": "Matching lavender leggings and a sleeveless peplum top.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "sale",
+      "price": "100.00",
+      "size": "3-5 years",
+      "color": "",
+      "trade_for": "",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T04:48:24.643Z",
+      "updated_at": "2026-12-15T04:48:24.643Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 25,
+    "fields": {
+      "seller": 2,
+      "title": "Light denim shirt dress",
+      "description": "Short sleeves, two chest pockets and a gathered waist.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "350.00",
+      "size": "M-L",
+      "color": "",
+      "trade_for": "ruffled blouse",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "sold",
+      "view_count": 0,
+      "created_at": "2026-12-15T04:48:24.650Z",
+      "updated_at": "2026-12-15T04:48:24.650Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 26,
+    "fields": {
+      "seller": 3,
+      "title": "Burgundy satin mini dress",
+      "description": "Tiered skirt with an open back and adjustable crisscross ties.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "sale",
+      "price": "450.00",
+      "size": "",
+      "color": "",
+      "trade_for": "",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T04:48:24.660Z",
+      "updated_at": "2026-12-15T04:48:24.660Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 27,
+    "fields": {
+      "seller": 3,
+      "title": "Charcoal patterned hoodie",
+      "description": "Dark pullover hoodie with an all-over geometric print.",
+      "category": 1,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "79.00",
+      "size": "M-L",
+      "color": "",
+      "trade_for": "graphic tee",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T04:48:24.667Z",
+      "updated_at": "2026-12-15T04:48:24.668Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 28,
+    "fields": {
+      "seller": 3,
+      "title": "Dark denim two-piece set",
+      "description": "Cropped button-front jacket with a matching long skirt. Worn once.",
+      "category": 1,
+      "condition": "worn_once",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "1150.00",
+      "size": "S-M",
+      "color": "",
+      "trade_for": "stripe button-up",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T04:48:24.675Z",
+      "updated_at": "2026-12-15T04:48:24.675Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 29,
+    "fields": {
+      "seller": 2,
+      "title": "Black mini desk fan",
+      "description": "Black tabletop fan with a slim stand and round base.",
+      "category": 6,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "200.00",
+      "size": "",
+      "color": "",
+      "trade_for": "purple desk fan",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "sold",
+      "view_count": 0,
+      "created_at": "2026-12-15T05:23:27.743Z",
+      "updated_at": "2026-12-15T05:23:27.744Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 30,
+    "fields": {
+      "seller": 2,
+      "title": "GOOJODOQ portable mini fan",
+      "description": "Compact handheld fan with a digital display. Available colors shown in the photo.",
+      "category": 6,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "400.00",
+      "size": "",
+      "color": "",
+      "trade_for": "folding fan",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T05:23:27.780Z",
+      "updated_at": "2026-12-15T05:23:27.780Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 31,
+    "fields": {
+      "seller": 2,
+      "title": "Gray high-speed turbo fan",
+      "description": "Handheld turbo fan with a tilting head and digital display.",
+      "category": 6,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "380.00",
+      "size": "",
+      "color": "",
+      "trade_for": "compact handheld fan",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T05:23:27.786Z",
+      "updated_at": "2026-12-15T05:23:27.786Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 32,
+    "fields": {
+      "seller": 2,
+      "title": "Zolura 3000 mAh mini turbo fan",
+      "description": "Handheld fan with a fold-out stand for desk use.",
+      "category": 6,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "sale",
+      "price": "320.00",
+      "size": "",
+      "color": "",
+      "trade_for": "",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T05:23:27.792Z",
+      "updated_at": "2026-12-15T05:23:27.792Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 33,
+    "fields": {
+      "seller": 2,
+      "title": "Purple desk fan with stand",
+      "description": "Lavender tabletop fan with a matching base and adjustable head.",
+      "category": 6,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "215.00",
+      "size": "",
+      "color": "",
+      "trade_for": "black desk fan",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T05:23:27.800Z",
+      "updated_at": "2026-12-15T05:23:27.800Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 34,
+    "fields": {
+      "seller": 2,
+      "title": "GOOJODOQ folding fan with cable",
+      "description": "Dark folding fan with the box, charging cable and wrist strap pictured.",
+      "category": 6,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "800.00",
+      "size": "",
+      "color": "",
+      "trade_for": "portable mini fan",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T05:23:27.807Z",
+      "updated_at": "2026-12-15T05:23:27.807Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 35,
+    "fields": {
+      "seller": 2,
+      "title": "Compact handheld fan",
+      "description": "Pocket-size mini fan in pastel and dark colors. Price is for one fan.",
+      "category": 6,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "both",
+      "price": "200.00",
+      "size": "",
+      "color": "",
+      "trade_for": "gray turbo fan",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "active",
+      "view_count": 0,
+      "created_at": "2026-12-15T05:23:27.815Z",
+      "updated_at": "2026-12-15T05:23:27.815Z"
+    }
+  },
+  {
+    "model": "listings.listing",
+    "pk": 36,
+    "fields": {
+      "seller": 2,
+      "title": "Milky white handheld fan",
+      "description": "Cream-colored mini fan with a rounded handle and gold-tone trim.",
+      "category": 6,
+      "condition": "used",
+      "damage_note": "",
+      "video": "",
+      "listing_type": "sale",
+      "price": "200.00",
+      "size": "",
+      "color": "",
+      "trade_for": "",
+      "meetup_spot": "WMSU Main Gate",
+      "status": "reserved",
+      "view_count": 0,
+      "created_at": "2026-12-15T05:23:27.820Z",
+      "updated_at": "2026-12-15T05:23:27.821Z"
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 1,
+    "fields": {
+      "listing": 1,
+      "image": "listings/everyday-ribbed-tank-1.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 3,
+    "fields": {
+      "listing": 2,
+      "image": "listings/crochet-striped-top-1.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 4,
+    "fields": {
+      "listing": 3,
+      "image": "listings/white-short-sleeve-blazer-1.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 6,
+    "fields": {
+      "listing": 4,
+      "image": "listings/blue-ruched-top-1.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 15,
+    "fields": {
+      "listing": 12,
+      "image": "listings/pe-uniform-set-shirt--jogging-pants-1.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 18,
+    "fields": {
+      "listing": 15,
+      "image": "listings/desk-lamp-usb-1.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 20,
+    "fields": {
+      "listing": 17,
+      "image": "listings/kids-set.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 21,
+    "fields": {
+      "listing": 18,
+      "image": "listings/quilted-shoulder-bag.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 22,
+    "fields": {
+      "listing": 19,
+      "image": "listings/tops-bundle.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 23,
+    "fields": {
+      "listing": 20,
+      "image": "listings/crossbody-bags.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 24,
+    "fields": {
+      "listing": 21,
+      "image": "listings/campus-clothing-1.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 25,
+    "fields": {
+      "listing": 22,
+      "image": "listings/campus-clothing-2.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 26,
+    "fields": {
+      "listing": 23,
+      "image": "listings/campus-clothing-3.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 27,
+    "fields": {
+      "listing": 24,
+      "image": "listings/campus-clothing-4.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 28,
+    "fields": {
+      "listing": 25,
+      "image": "listings/campus-clothing-5.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 29,
+    "fields": {
+      "listing": 26,
+      "image": "listings/campus-clothing-6.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 30,
+    "fields": {
+      "listing": 27,
+      "image": "listings/campus-clothing-7.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 31,
+    "fields": {
+      "listing": 28,
+      "image": "listings/campus-clothing-8.jpg",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 32,
+    "fields": {
+      "listing": 29,
+      "image": "listings/mini-fan-1.png",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 33,
+    "fields": {
+      "listing": 30,
+      "image": "listings/mini-fan-2.png",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 34,
+    "fields": {
+      "listing": 31,
+      "image": "listings/mini-fan-3.png",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 35,
+    "fields": {
+      "listing": 32,
+      "image": "listings/mini-fan-4.png",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 36,
+    "fields": {
+      "listing": 33,
+      "image": "listings/mini-fan-5.png",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 37,
+    "fields": {
+      "listing": 34,
+      "image": "listings/mini-fan-6.png",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 38,
+    "fields": {
+      "listing": 35,
+      "image": "listings/mini-fan-7.png",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.listingphoto",
+    "pk": 39,
+    "fields": {
+      "listing": 36,
+      "image": "listings/mini-fan-8.png",
+      "is_cover": true,
+      "position": 0
+    }
+  },
+  {
+    "model": "listings.saveditem",
+    "pk": 17,
+    "fields": {
+      "user": 3,
+      "listing": 35,
+      "created_at": "2026-12-15T06:04:19.849Z"
+    }
+  },
+  {
+    "model": "listings.saveditem",
+    "pk": 18,
+    "fields": {
+      "user": 3,
+      "listing": 34,
+      "created_at": "2026-12-15T06:49:53.531Z"
+    }
+  },
+  {
+    "model": "listings.saveditem",
+    "pk": 21,
+    "fields": {
+      "user": 2,
+      "listing": 33,
+      "created_at": "2026-12-15T09:13:00.031Z"
+    }
+  },
+  {
+    "model": "listings.saveditem",
+    "pk": 22,
+    "fields": {
+      "user": 2,
+      "listing": 32,
+      "created_at": "2026-12-15T09:13:04.355Z"
+    }
+  },
+  {
+    "model": "listings.wishlistitem",
+    "pk": 1,
+    "fields": {
+      "user": 2,
+      "title": "Bags",
+      "category": 2,
+      "keywords": "bag, mini bag, tote, sling",
+      "created_at": "2026-11-10T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "listings.wishlistitem",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "title": "Crochet tops",
+      "category": 1,
+      "keywords": "crochet, top",
+      "created_at": "2026-11-15T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "listings.wishlistitem",
+    "pk": 5,
+    "fields": {
+      "user": 3,
+      "title": "Crochet top",
+      "category": 1,
+      "keywords": "crochet, top",
+      "created_at": "2026-11-14T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "listings.listingview",
+    "pk": 1,
+    "fields": {
+      "user": 2,
+      "listing": 1,
+      "created_at": "2026-11-20T04:00:00+08:00"
+    }
+  },
+  {
+    "model": "listings.listingview",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "listing": 2,
+      "created_at": "2026-11-20T03:00:00+08:00"
+    }
+  },
+  {
+    "model": "listings.listingview",
+    "pk": 15,
+    "fields": {
+      "user": 1,
+      "listing": 1,
+      "created_at": "2026-11-25T23:12:14.352Z"
+    }
+  },
+  {
+    "model": "offers.offer",
+    "pk": 5,
+    "fields": {
+      "listing": 2,
+      "buyer": 2,
+      "offer_type": "cash",
+      "amount": "70.00",
+      "offered_listing": null,
+      "message": "",
+      "status": "declined",
+      "swap_photo": "",
+      "counter_amount": null,
+      "counter_message": "",
+      "created_at": "2026-11-17T09:00:00+08:00",
+      "updated_at": "2026-11-18T09:00:00+08:00",
+      "buyer_reconfirm": false,
+      "seller_reconfirm": false,
+      "closure_reason": "",
+      "responded_at": "2026-11-18T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "offers.offer",
+    "pk": 11,
+    "fields": {
+      "listing": 1,
+      "buyer": 2,
+      "offer_type": "swap",
+      "amount": null,
+      "offered_listing": 4,
+      "message": "",
+      "status": "declined",
+      "swap_photo": "",
+      "counter_amount": null,
+      "counter_message": "",
+      "created_at": "2026-12-08T09:24:19.591Z",
+      "updated_at": "2026-12-08T09:25:40.358Z",
+      "buyer_reconfirm": false,
+      "seller_reconfirm": false,
+      "closure_reason": "",
+      "responded_at": null
+    }
+  },
+  {
+    "model": "offers.offer",
+    "pk": 12,
+    "fields": {
+      "listing": 2,
+      "buyer": 2,
+      "offer_type": "cash",
+      "amount": "233.00",
+      "offered_listing": null,
+      "message": "",
+      "status": "declined",
+      "swap_photo": "",
+      "counter_amount": null,
+      "counter_message": "",
+      "created_at": "2026-12-08T09:25:11.489Z",
+      "updated_at": "2026-12-08T09:25:39.665Z",
+      "buyer_reconfirm": false,
+      "seller_reconfirm": false,
+      "closure_reason": "",
+      "responded_at": null
+    }
+  },
+  {
+    "model": "offers.offer",
+    "pk": 13,
+    "fields": {
+      "listing": 20,
+      "buyer": 3,
+      "offer_type": "swap",
+      "amount": null,
+      "offered_listing": null,
+      "message": "black shoes",
+      "status": "completed",
+      "swap_photo": "swaps/Black_mary_Janes.jpg",
+      "counter_amount": null,
+      "counter_message": "",
+      "created_at": "2026-12-08T09:31:27.078Z",
+      "updated_at": "2026-12-08T09:38:22.379Z",
+      "buyer_reconfirm": false,
+      "seller_reconfirm": false,
+      "closure_reason": "",
+      "responded_at": null
+    }
+  },
+  {
+    "model": "offers.offer",
+    "pk": 14,
+    "fields": {
+      "listing": 2,
+      "buyer": 2,
+      "offer_type": "cash",
+      "amount": "12222.00",
+      "offered_listing": null,
+      "message": "",
+      "status": "cancelled",
+      "swap_photo": "",
+      "counter_amount": null,
+      "counter_message": "",
+      "created_at": "2026-12-08T09:45:16.994Z",
+      "updated_at": "2026-12-08T09:47:39.385Z",
+      "buyer_reconfirm": false,
+      "seller_reconfirm": false,
+      "closure_reason": "",
+      "responded_at": null
+    }
+  },
+  {
+    "model": "offers.offer",
+    "pk": 15,
+    "fields": {
+      "listing": 22,
+      "buyer": 2,
+      "offer_type": "swap",
+      "amount": null,
+      "offered_listing": 25,
+      "message": "",
+      "status": "completed",
+      "swap_photo": "",
+      "counter_amount": null,
+      "counter_message": "",
+      "created_at": "2026-12-15T05:22:37.689Z",
+      "updated_at": "2026-12-15T05:36:45.041Z",
+      "buyer_reconfirm": false,
+      "seller_reconfirm": false,
+      "closure_reason": "",
+      "responded_at": null
+    }
+  },
+  {
+    "model": "offers.offer",
+    "pk": 16,
+    "fields": {
+      "listing": 36,
+      "buyer": 16,
+      "offer_type": "cash",
+      "amount": "200.00",
+      "offered_listing": null,
+      "message": "",
+      "status": "accepted",
+      "swap_photo": "",
+      "counter_amount": null,
+      "counter_message": "",
+      "created_at": "2026-12-15T10:11:57.284Z",
+      "updated_at": "2026-12-15T10:23:24.990Z",
+      "buyer_reconfirm": false,
+      "seller_reconfirm": false,
+      "closure_reason": "",
+      "responded_at": null
+    }
+  },
+  {
+    "model": "offers.offer",
+    "pk": 17,
+    "fields": {
+      "listing": 29,
+      "buyer": 16,
+      "offer_type": "cash",
+      "amount": "200.00",
+      "offered_listing": null,
+      "message": "",
+      "status": "cancelled",
+      "swap_photo": "",
+      "counter_amount": null,
+      "counter_message": "",
+      "created_at": "2026-12-15T10:13:54.715Z",
+      "updated_at": "2026-12-15T10:13:59.409Z",
+      "buyer_reconfirm": false,
+      "seller_reconfirm": false,
+      "closure_reason": "",
+      "responded_at": null
+    }
+  },
+  {
+    "model": "offers.offer",
+    "pk": 18,
+    "fields": {
+      "listing": 29,
+      "buyer": 3,
+      "offer_type": "cash",
+      "amount": "250.00",
+      "offered_listing": null,
+      "message": "",
+      "status": "completed",
+      "swap_photo": "",
+      "counter_amount": null,
+      "counter_message": "",
+      "created_at": "2026-12-15T10:16:52.316Z",
+      "updated_at": "2026-12-15T10:19:32.915Z",
+      "buyer_reconfirm": false,
+      "seller_reconfirm": false,
+      "closure_reason": "",
+      "responded_at": null
+    }
+  },
+  {
+    "model": "offers.message",
+    "pk": 8,
+    "fields": {
+      "offer": 13,
+      "sender": 2,
+      "body": "Is this still available?",
+      "is_read": false,
+      "created_at": "2026-12-08T09:46:19.344Z"
+    }
+  },
+  {
+    "model": "offers.message",
+    "pk": 9,
+    "fields": {
+      "offer": 13,
+      "sender": 2,
+      "body": "Can you send more photos?",
+      "is_read": false,
+      "created_at": "2026-12-08T09:46:21.974Z"
+    }
+  },
+  {
+    "model": "offers.message",
+    "pk": 10,
+    "fields": {
+      "offer": 13,
+      "sender": 2,
+      "body": "What time can you meet?",
+      "is_read": false,
+      "created_at": "2026-12-08T09:46:23.384Z"
+    }
+  },
+  {
+    "model": "offers.message",
+    "pk": 11,
+    "fields": {
+      "offer": 16,
+      "sender": 16,
+      "body": "Can you send more photos?",
+      "is_read": true,
+      "created_at": "2026-12-15T10:34:26.959Z"
+    }
+  },
+  {
+    "model": "offers.message",
+    "pk": 12,
+    "fields": {
+      "offer": 16,
+      "sender": 16,
+      "body": "Is this still available?",
+      "is_read": true,
+      "created_at": "2026-12-15T10:34:30.226Z"
+    }
+  },
+  {
+    "model": "offers.message",
+    "pk": 13,
+    "fields": {
+      "offer": 16,
+      "sender": 2,
+      "body": "What time can you meet?",
+      "is_read": true,
+      "created_at": "2026-12-15T10:37:20.371Z"
+    }
+  },
+  {
+    "model": "offers.meetup",
+    "pk": 5,
+    "fields": {
+      "offer": 11,
+      "location": "Main Library steps",
+      "evidence": "pending",
+      "review_note": "",
+      "completed_at": null,
+      "proposed_time": null,
+      "proposed_spot": "",
+      "reminder_sent": false,
+      "scheduled_at": null,
+      "notes": "",
+      "proposed_by": 2,
+      "status": "proposed",
+      "buyer_confirmed": false,
+      "seller_confirmed": false,
+      "created_at": "2026-12-08T09:24:19.604Z",
+      "code": "",
+      "code_attempts": 0,
+      "handover_photo": ""
+    }
+  },
+  {
+    "model": "offers.meetup",
+    "pk": 6,
+    "fields": {
+      "offer": 12,
+      "location": "Main Library steps",
+      "evidence": "pending",
+      "review_note": "",
+      "completed_at": null,
+      "proposed_time": null,
+      "proposed_spot": "",
+      "reminder_sent": false,
+      "scheduled_at": null,
+      "notes": "",
+      "proposed_by": 2,
+      "status": "proposed",
+      "buyer_confirmed": false,
+      "seller_confirmed": false,
+      "created_at": "2026-12-08T09:25:11.501Z",
+      "code": "",
+      "code_attempts": 0,
+      "handover_photo": ""
+    }
+  },
+  {
+    "model": "offers.meetup",
+    "pk": 7,
+    "fields": {
+      "offer": 13,
+      "location": "Main Library steps",
+      "evidence": "pending",
+      "review_note": "",
+      "completed_at": null,
+      "proposed_time": null,
+      "proposed_spot": "",
+      "reminder_sent": false,
+      "scheduled_at": null,
+      "notes": "",
+      "proposed_by": 3,
+      "status": "completed",
+      "buyer_confirmed": true,
+      "seller_confirmed": true,
+      "created_at": "2026-12-08T09:31:27.548Z",
+      "code": "",
+      "code_attempts": 0,
+      "handover_photo": ""
+    }
+  },
+  {
+    "model": "offers.meetup",
+    "pk": 8,
+    "fields": {
+      "offer": 14,
+      "location": "WMSU Main Gate",
+      "evidence": "pending",
+      "review_note": "",
+      "completed_at": null,
+      "proposed_time": null,
+      "proposed_spot": "",
+      "reminder_sent": false,
+      "scheduled_at": null,
+      "notes": "",
+      "proposed_by": 2,
+      "status": "proposed",
+      "buyer_confirmed": false,
+      "seller_confirmed": false,
+      "created_at": "2026-12-08T09:45:17.007Z",
+      "code": "",
+      "code_attempts": 0,
+      "handover_photo": ""
+    }
+  },
+  {
+    "model": "offers.meetup",
+    "pk": 9,
+    "fields": {
+      "offer": 15,
+      "location": "Student Center",
+      "evidence": "pending",
+      "review_note": "",
+      "completed_at": null,
+      "proposed_time": null,
+      "proposed_spot": "",
+      "reminder_sent": false,
+      "scheduled_at": null,
+      "notes": "",
+      "proposed_by": 2,
+      "status": "completed",
+      "buyer_confirmed": true,
+      "seller_confirmed": true,
+      "created_at": "2026-12-15T05:22:37.734Z",
+      "code": "",
+      "code_attempts": 0,
+      "handover_photo": "handovers/94b7857941af400b9d6199cadbe2179c.jpeg"
+    }
+  },
+  {
+    "model": "offers.meetup",
+    "pk": 10,
+    "fields": {
+      "offer": 16,
+      "location": "WMSU Main Gate",
+      "evidence": "pending",
+      "review_note": "",
+      "completed_at": null,
+      "proposed_time": null,
+      "proposed_spot": "",
+      "reminder_sent": false,
+      "scheduled_at": null,
+      "notes": "",
+      "proposed_by": 16,
+      "status": "proposed",
+      "buyer_confirmed": false,
+      "seller_confirmed": false,
+      "created_at": "2026-12-15T10:11:57.298Z",
+      "code": "",
+      "code_attempts": 0,
+      "handover_photo": ""
+    }
+  },
+  {
+    "model": "offers.meetup",
+    "pk": 11,
+    "fields": {
+      "offer": 17,
+      "location": "WMSU Main Gate",
+      "evidence": "pending",
+      "review_note": "",
+      "completed_at": null,
+      "proposed_time": null,
+      "proposed_spot": "",
+      "reminder_sent": false,
+      "scheduled_at": null,
+      "notes": "",
+      "proposed_by": 16,
+      "status": "proposed",
+      "buyer_confirmed": false,
+      "seller_confirmed": false,
+      "created_at": "2026-12-15T10:13:54.729Z",
+      "code": "",
+      "code_attempts": 0,
+      "handover_photo": ""
+    }
+  },
+  {
+    "model": "offers.meetup",
+    "pk": 12,
+    "fields": {
+      "offer": 18,
+      "location": "WMSU Main Gate",
+      "evidence": "pending",
+      "review_note": "",
+      "completed_at": null,
+      "proposed_time": null,
+      "proposed_spot": "",
+      "reminder_sent": false,
+      "scheduled_at": null,
+      "notes": "",
+      "proposed_by": 3,
+      "status": "completed",
+      "buyer_confirmed": true,
+      "seller_confirmed": true,
+      "created_at": "2026-12-15T10:16:52.329Z",
+      "code": "",
+      "code_attempts": 0,
+      "handover_photo": "handovers/1399a24a20cb42c68f774e3b32566a43.jpeg"
+    }
+  },
+  {
+    "model": "offers.rating",
+    "pk": 4,
+    "fields": {
+      "meetup": 7,
+      "hidden": false,
+      "rater": 3,
+      "ratee": 2,
+      "stars": 5,
+      "comment": "",
+      "photo": "",
+      "created_at": "2026-12-08T09:38:24.818Z"
+    }
+  },
+  {
+    "model": "offers.rating",
+    "pk": 5,
+    "fields": {
+      "meetup": 7,
+      "hidden": false,
+      "rater": 2,
+      "ratee": 3,
+      "stars": 5,
+      "comment": "It was a good trade",
+      "photo": "",
+      "created_at": "2026-12-08T09:38:40.045Z"
+    }
+  },
+  {
+    "model": "offers.rating",
+    "pk": 6,
+    "fields": {
+      "meetup": 12,
+      "hidden": false,
+      "rater": 2,
+      "ratee": 3,
+      "stars": 5,
+      "comment": "The item was perfect",
+      "photo": "reviews/b90f5e60a26f4c8a87986f732ee32fec.png",
+      "created_at": "2026-12-15T10:21:22.646Z"
+    }
+  },
+  {
+    "model": "offers.rating",
+    "pk": 7,
+    "fields": {
+      "meetup": 9,
+      "hidden": false,
+      "rater": 2,
+      "ratee": 3,
+      "stars": 4,
+      "comment": "just right",
+      "photo": "reviews/8809f6dae2504b6885fe55710864bba0.png",
+      "created_at": "2026-12-15T10:33:53.512Z"
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 1,
+    "fields": {
+      "user": 2,
+      "kind": "offer",
+      "title": "Mia sent you a trade offer",
+      "body": "Black mini bag for Blue ruched top. Take a look and discuss the details.",
+      "url": "/offers/2/",
+      "is_read": true,
+      "created_at": "2026-11-20T08:48:00+08:00"
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 2,
+    "fields": {
+      "user": 2,
+      "kind": "meetup",
+      "title": "Your meetup is today",
+      "body": "Quilted black bag · ₱50 · 3:00 PM at WMSU Main Gate",
+      "url": "/offers/1/",
+      "is_read": true,
+      "created_at": "2026-11-20T08:00:00+08:00"
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 3,
+    "fields": {
+      "user": 2,
+      "kind": "verification",
+      "title": "You're verified!",
+      "body": "Your WMSU student account is ready.",
+      "url": "/accounts/verification/",
+      "is_read": true,
+      "created_at": "2026-11-19T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 4,
+    "fields": {
+      "user": 2,
+      "kind": "rating",
+      "title": "How was your last meetup?",
+      "body": "Help other students trade with confidence.",
+      "url": "/offers/3/",
+      "is_read": true,
+      "created_at": "2026-11-12T09:00:00+08:00"
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 7,
+    "fields": {
+      "user": 3,
+      "kind": "offer",
+      "title": "Josh sent you an offer",
+      "body": "₱30 for Everyday ribbed tank",
+      "url": "/offers/4/",
+      "is_read": true,
+      "created_at": "2026-11-19T13:00:00+08:00"
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 8,
+    "fields": {
+      "user": 3,
+      "kind": "offer",
+      "title": "Bea sent you an offer",
+      "body": "₱200 for PE uniform set (shirt + jogging pants)",
+      "url": "/offers/7/",
+      "is_read": true,
+      "created_at": "2026-11-20T03:00:00+08:00"
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 11,
+    "fields": {
+      "user": 16,
+      "kind": "verification",
+      "title": "We need a bit more info",
+      "body": "Please upload a clearer photo of your COR.",
+      "url": "",
+      "is_read": true,
+      "created_at": "2026-12-15T09:42:37.648Z"
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 12,
+    "fields": {
+      "user": 16,
+      "kind": "verification",
+      "title": "You're verified!",
+      "body": "Your WMSU student account is ready.",
+      "url": "",
+      "is_read": true,
+      "created_at": "2026-12-15T09:59:14.248Z"
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 13,
+    "fields": {
+      "user": 3,
+      "kind": "system",
+      "title": "New follower",
+      "body": "Dixon T. started following your shop.",
+      "url": "/students/2/",
+      "is_read": true,
+      "created_at": "2026-12-15T10:48:14.680Z"
+    }
+  },
+  {
+    "model": "notifications.notification",
+    "pk": 14,
+    "fields": {
+      "user": 16,
+      "kind": "system",
+      "title": "New follower",
+      "body": "Johny S. started following your shop.",
+      "url": "/students/3/",
+      "is_read": false,
+      "created_at": "2026-12-15T10:51:31.184Z"
+    }
+  },
+  {
+    "model": "moderation.report",
+    "pk": 1,
+    "fields": {
+      "review": null,
+      "conversation": null,
+      "reporter": 2,
+      "listing": null,
+      "reported_user": null,
+      "reason": "misleading",
+      "details": "Photo looks like a different model than the description.",
+      "status": "dismissed",
+      "resolution_note": "",
+      "handled_by": 1,
+      "created_at": "2026-11-18T23:00:00Z",
+      "resolved_at": "2026-12-08T10:34:04.122Z"
+    }
+  }
+]

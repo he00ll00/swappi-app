@@ -10,14 +10,15 @@ if errorlevel 1 python -m venv .demo-env
 if not exist "%PY%" goto failed
 :install
 if exist "wheels\" (
-  "%PY%" -m pip install --disable-pip-version-check --no-index --find-links=wheels --quiet -r demo-requirements.txt
+  "%PY%" -m pip install --disable-pip-version-check --no-index --find-links=wheels --quiet -r requirements.txt
 ) else (
-  "%PY%" -m pip install --disable-pip-version-check --quiet -r demo-requirements.txt
+  "%PY%" -m pip install --disable-pip-version-check --quiet -r requirements.txt
 )
 if errorlevel 1 goto failed
-"%PY%" demo\restore.py
-if errorlevel 1 goto failed
+if not exist ".sample-data" mkdir ".sample-data"
 "%PY%" manage.py migrate --noinput
+if errorlevel 1 goto failed
+"%PY%" manage.py load_presentation
 if errorlevel 1 goto failed
 "%PY%" manage.py check
 if errorlevel 1 goto failed

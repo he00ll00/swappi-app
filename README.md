@@ -56,8 +56,15 @@ Keep handovers and enrollment documents outside any publicly served media routes
 
 ## Run the December 15 presentation copy on Windows
 
-Install standard 64-bit Python 3.14 with the Python launcher. Extract the ZIP to a short, writable local path. Put the separate private key in your Downloads folder. Double-click Start-Swappi.bat and keep its window open. The offline bundle includes Windows x64 wheels. A GitHub clone needs internet on first setup.
+Install 64-bit Python 3.14 with the Python launcher. Extract the main branch ZIP to a short, writable local path. Double-click Start-Swappi.bat and keep its window open. A GitHub download needs internet on first setup. No key is required.
 
-Open http://127.0.0.1:8000/login/ for students or http://127.0.0.1:8000/staff/login/ for staff. Existing account passwords work. The demo uses an independent database and uploads under .demo-data and keeps subsequent changes. Run Start-Swappi.bat again to resume. For a fresh demo, extract a new copy to a different folder.
+Open http://127.0.0.1:8000/login/ for students or http://127.0.0.1:8000/staff/login/ for staff. The demo password is `SwappiDemo!26` for the following sample accounts.
 
-The authenticated snapshot contains private records and media. Never share the key publicly, commit it or project it on screen. Use a trusted computer and keep the extracted data private. Django signs sessions with a fresh local secret. Without a separately configured email sender, verification and reset links are printed in the server window. No external email is required to sign in with verified accounts.
+| Role | Login |
+| --- | --- |
+| Dixon | dixon@swappi.example |
+| Johny | johny@swappi.example |
+| Alwina | alwina@swappi.example |
+| Administrator | admin@swappi.example |
+
+The launcher loads demo/sample.json and demo/uploads into an isolated .sample-data folder. It keeps changes on later runs. For a fresh demo, extract a new copy to a different folder. The demo prints verification and password reset links in the terminal. Use these public sample accounts only on localhost.
